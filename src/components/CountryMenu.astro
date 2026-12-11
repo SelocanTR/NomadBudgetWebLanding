@@ -1,0 +1,33 @@
+---
+// A country list that drops down under its toggle, a search on top: the sentence's home
+// and the panel's two ends use the same one. The script in CostSection.astro wires it up
+// by the toggle's aria-controls.
+import { COUNTRIES } from '../cost/compare';
+import type { Lang } from '../i18n';
+
+interface Props {
+  id: string;
+  lang: Lang;
+  label: string;
+  search: string;
+  noMatch: string;
+  codes: string[];
+  selected?: string;
+}
+const { id, lang, label, search, noMatch, codes, selected } = Astro.props;
+const locale = lang === 'tr' ? 'tr-TR' : 'en-US';
+/** A name as the search compares it: lower case, without accents. */
+const fold = (text: string) => text.toLocaleLowerCase(locale).normalize('NFD').replace(/\p{M}/gu, '');
+---
+
+<span class="cost-menu cost-menu-long" id={id} data-country-menu role="group" aria-label={label}>
+  <input class="cost-search" data-country-search type="search" autocomplete="off" placeholder={search} aria-label={search} />
+  <span class="cost-menu-list" data-country-list>
+    {codes.map((code) => (
+      <button type="button" class="cost-preset cost-option" data-country-option={code} data-fold={fold(COUNTRIES[code].n[lang])} aria-pressed={code === selected ? 'true' : 'false'}>
+        <img class="cost-flag" src={`/flags/${code.toLowerCase()}.svg`} width="20" height="14" alt="" loading="lazy" />{COUNTRIES[code].n[lang]}
+      </button>
+    ))}
+  </span>
+  <span class="cost-empty" data-country-empty hidden>{noMatch}</span>
+</span>

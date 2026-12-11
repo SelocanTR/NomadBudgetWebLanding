@@ -39,12 +39,6 @@
 }
 .cost-chip .cost-caret, .cost-chip .cost-cur { color: inherit; opacity: .75; }
 .cost-home { cursor: pointer; border: 0; font: inherit; letter-spacing: inherit; }
-/* In the panel the native select lies over its end, invisible: the platform's own picker,
-   keyboard and screen reader behaviour, with the panel's look. */
-.cp-end select {
-  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
-  font-size: 16px; /* no zoom on iOS */
-}
 .cost-flag { width: .85em; height: .57em; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(14, 23, 38, .12); }
 .cost-caret { width: 14px; height: 14px; color: var(--muted); flex: none; }
 .cost-sentence .cost-caret { width: .5em; height: .5em; }
@@ -101,6 +95,7 @@
 .cost-option { display: flex; align-items: center; gap: 10px; flex: none; }
 .cost-option[hidden] { display: none; }
 .cost-option .cost-flag { width: 20px; height: 14px; flex: none; }
+.cost-menu .cost-option:disabled { opacity: .4; cursor: not-allowed; background: none; }
 .cost-empty { padding: 12px 14px; color: var(--muted); font-weight: 500; white-space: normal; }
 .cost-empty[hidden] { display: none; }
 :is(.cost-presets, .cost-menu) .cost-preset {
@@ -208,12 +203,14 @@ html:has(.cost-panel[open]) { overflow: hidden; }
 .cp-body { position: relative; margin-top: -64px; padding: 0 clamp(16px, 4vw, 28px) clamp(20px, 4vw, 28px); display: grid; gap: 16px; }
 
 .cp-pick { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0; }
+/* Each end is a button that drops the same searchable country list as the sentence. */
+.cp-side { position: relative; display: grid; min-width: 0; }
 .cp-end {
-  position: relative; display: grid; justify-items: center; gap: 6px; padding: 14px 10px 16px;
+  position: relative; display: grid; justify-items: center; gap: 6px; min-width: 0; padding: 14px 10px 16px; border: 0;
   border-radius: 24px; background: var(--surface); box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--border);
-  cursor: pointer; text-align: center;
+  color: inherit; font: inherit; cursor: pointer; text-align: center;
 }
-.cp-end:focus-within { outline: 3px solid var(--lime); outline-offset: 2px; }
+.cp-end:focus-visible, .cp-end[aria-expanded="true"] { outline: 3px solid var(--lime); outline-offset: 2px; }
 .cp-end-label { color: var(--muted); font-size: 13px; font-weight: 600; }
 .cp-flag { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(14, 23, 38, .12); }
 .cp-end-name { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; color: var(--ink); font-weight: 700; font-size: 16px; }

@@ -8,6 +8,7 @@ import { STRINGS, appStoreUrl, playStoreUrl, type Lang } from '../i18n';
 import {
   COST, COUNTRIES, GROUP_EMOJI, HOMES, MONEY_CHOICES, band, delta, tone, money, railFor, ratio, round2, pairStrength,
 } from '../cost/compare';
+import CountryMenu from './CountryMenu.astro';
 import '../styles/cost.css';
 
 interface Props { lang: Lang }
@@ -24,8 +25,6 @@ const byName = (a: string, b: string) => COUNTRIES[a].n[lang].localeCompare(COUN
 const homes = [...HOMES].sort(byName);
 const all = Object.keys(COUNTRIES).sort(byName);
 const numberOnly = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
-/** A name as the country search compares it: lower case, without accents. */
-const fold = (text: string) => text.toLocaleLowerCase(locale).normalize('NFD').replace(/\p{M}/gu, '');
 const symbol = (cur: string) =>
   new Intl.NumberFormat(locale, { style: 'currency', currency: cur, currencyDisplay: 'narrowSymbol' })
     .formatToParts(0).find((p) => p.type === 'currency')?.value ?? cur;
@@ -82,17 +81,7 @@ const cards = rail.map(card);
           <span data-home-name>{COUNTRIES[home].n[lang]}</span>
           <svg class="cost-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
-        <span class="cost-menu cost-menu-long" id="cost-homes" data-home-menu role="group" aria-label={c.homeLabel}>
-          <input class="cost-search" data-home-search type="search" autocomplete="off" placeholder={c.search} aria-label={c.search} />
-          <span class="cost-menu-list" data-home-list>
-            {homes.map((h) => (
-              <button type="button" class="cost-preset cost-option" data-home-option={h} data-fold={fold(COUNTRIES[h].n[lang])} aria-pressed={h === home ? 'true' : 'false'}>
-                <img class="cost-flag" src={`/flags/${h.toLowerCase()}.svg`} width="20" height="14" alt="" loading="lazy" />{COUNTRIES[h].n[lang]}
-              </button>
-            ))}
-          </span>
-          <span class="cost-empty" data-home-empty hidden>{c.noMatch}</span>
-        </span>
+        <CountryMenu id="cost-homes" lang={lang} label={c.homeLabel} search={c.search} noMatch={c.noMatch} codes={homes} selected={home} />
       </span>
       <span>{c.sentence[1]}</span>
       <!-- The amount, and the quick amounts that drop down under it while it has focus. -->
@@ -171,25 +160,25 @@ const cards = rail.map(card);
     <div class="cp-body">
       <h3 id="cp-title" class="sr-only" data-title></h3>
       <div class="cp-pick">
-        <label class="cp-end">
-          <span class="cp-end-label">{c.panel.from}</span>
-          <img class="cp-flag" data-from-flag width="44" height="44" alt="" />
-          <span class="cp-end-name"><span data-from-name></span><svg class="cost-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
-          <select data-from-select aria-label={c.panel.from}>
-            {homes.map((h) => <option value={h}>{COUNTRIES[h].n[lang]}</option>)}
-          </select>
-        </label>
+        <div class="cp-side">
+          <button type="button" class="cp-end" data-from-toggle aria-haspopup="true" aria-expanded="false" aria-controls="cp-froms">
+            <span class="cp-end-label">{c.panel.from}</span>
+            <img class="cp-flag" data-from-flag width="44" height="44" alt="" />
+            <span class="cp-end-name"><span data-from-name></span><svg class="cost-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          </button>
+          <CountryMenu id="cp-froms" lang={lang} label={c.panel.from} search={c.search} noMatch={c.noMatch} codes={homes} />
+        </div>
         <button type="button" class="cp-swap" data-swap aria-label={c.panel.swap}>
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h12m0 0-3-3m3 3-3 3M16 13H4m0 0 3-3m-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
-        <label class="cp-end">
-          <span class="cp-end-label">{c.panel.to}</span>
-          <img class="cp-flag" data-to-flag width="44" height="44" alt="" />
-          <span class="cp-end-name"><span data-to-name></span><svg class="cost-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
-          <select data-to-select aria-label={c.panel.to}>
-            {all.map((h) => <option value={h}>{COUNTRIES[h].n[lang]}</option>)}
-          </select>
-        </label>
+        <div class="cp-side">
+          <button type="button" class="cp-end" data-to-toggle aria-haspopup="true" aria-expanded="false" aria-controls="cp-tos">
+            <span class="cp-end-label">{c.panel.to}</span>
+            <img class="cp-flag" data-to-flag width="44" height="44" alt="" />
+            <span class="cp-end-name"><span data-to-name></span><svg class="cost-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          </button>
+          <CountryMenu id="cp-tos" lang={lang} label={c.panel.to} search={c.search} noMatch={c.noMatch} codes={all} />
+        </div>
       </div>
 
       <div class="cp-total">
@@ -301,14 +290,10 @@ const cards = rail.map(card);
     // --- the sentence ---------------------------------------------------------------------
     const budgetInput = $<HTMLInputElement>('[data-budget]');
     const homeToggle = $<HTMLButtonElement>('[data-home-toggle]');
-    const homeMenu = $('[data-home-menu]');
-    const homeList = $('[data-home-list]');
-    const homeSearch = $<HTMLInputElement>('[data-home-search]');
-    const homeOptions = $$<HTMLButtonElement>('[data-home-option]', homeMenu);
     const curToggle = $<HTMLButtonElement>('[data-cur-toggle]');
     const curMenu = $('[data-cur-menu]');
     function paintSentence() {
-      homeOptions.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.homeOption === home)));
+      homePicker.paint();
       $<HTMLImageElement>('[data-home-flag]').src = `/flags/${home.toLowerCase()}.svg`;
       $('[data-home-name]').textContent = name(home);
       $('[data-cur]').textContent = symbol(cur());
@@ -395,9 +380,9 @@ const cards = rail.map(card);
       budgetInput.blur();
     });
 
-    // The country and the currency drop down the same way, one list open at a time; a
-    // press outside or Escape puts it away.
-    const menus: [HTMLButtonElement, HTMLElement][] = [[homeToggle, homeMenu], [curToggle, curMenu]];
+    // The country lists and the currency drop down the same way, one list open at a time;
+    // a press outside or Escape puts it away.
+    const menus: [HTMLButtonElement, HTMLElement][] = [];
     function closeMenus() {
       for (const [toggle, menu] of menus) { menu.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); }
     }
@@ -408,42 +393,64 @@ const cards = rail.map(card);
       if (opening) {
         menu.classList.add('is-open');
         toggle.setAttribute('aria-expanded', 'true');
-        // Centred under its chip, but never past the screen's edges.
+        // Centred under its toggle, but never past the edges of the screen, or of the
+        // panel when it is in one.
         menu.style.setProperty('--shift', '0px');
         const r = menu.getBoundingClientRect(), edge = 12;
-        const shift = r.left < edge ? edge - r.left : r.right > innerWidth - edge ? innerWidth - edge - r.right : 0;
+        const box = menu.closest('dialog')?.getBoundingClientRect();
+        const lo = (box?.left ?? 0) + edge, hi = (box?.right ?? innerWidth) - edge;
+        const shift = r.left < lo ? lo - r.left : r.right > hi ? hi - r.right : 0;
         menu.style.setProperty('--shift', `${shift}px`);
       }
       return opening;
     }
     const fold = (text: string) => text.toLocaleLowerCase(t.locale).normalize('NFD').replace(/\p{M}/gu, '');
-    function filterHomes(query: string) {
-      const q = fold(query.trim());
-      let shown = 0;
-      homeOptions.forEach((o) => { o.hidden = !!q && !o.dataset.fold!.includes(q); if (!o.hidden) shown++; });
-      $('[data-home-empty]', homeMenu).hidden = shown > 0;
+    /** A country list under its toggle: a search on top, the one picked marked, and one
+     * that cannot be picked here (the other end of the panel) greyed out. */
+    function countryPicker(toggle: HTMLButtonElement, current: () => string, pick: (code: string) => void) {
+      const menu = document.getElementById(toggle.getAttribute('aria-controls')!)!;
+      const list = $('[data-country-list]', menu);
+      const search = $<HTMLInputElement>('[data-country-search]', menu);
+      const options = $$<HTMLButtonElement>('[data-country-option]', menu);
+      menus.push([toggle, menu]);
+      function filter(query: string) {
+        const q = fold(query.trim());
+        let shown = 0;
+        options.forEach((o) => { o.hidden = !!q && !o.dataset.fold!.includes(q); if (!o.hidden) shown++; });
+        $('[data-country-empty]', menu).hidden = shown > 0;
+      }
+      toggle.addEventListener('click', () => {
+        if (!openMenu(toggle, menu)) return;
+        search.value = '';
+        filter('');
+        // The list opens on the country already picked.
+        const on = options.find((o) => o.dataset.countryOption === current());
+        if (on) list.scrollTop = on.offsetTop - list.clientHeight / 2 + on.offsetHeight / 2;
+        // A phone's keyboard would cover the list: the search waits for a tap there.
+        if (matchMedia('(pointer: fine)').matches) search.focus({ preventScroll: true });
+      });
+      search.addEventListener('input', () => filter(search.value));
+      search.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); options.find((o) => !o.hidden && !o.disabled)?.click(); }
+      });
+      menu.addEventListener('click', (e) => {
+        const o = (e.target as Element).closest<HTMLButtonElement>('[data-country-option]');
+        if (!o || o.disabled) return;
+        closeMenus();
+        pick(o.dataset.countryOption!);
+        toggle.focus({ preventScroll: true });
+      });
+      return {
+        paint(off?: string | null) {
+          options.forEach((o) => {
+            o.setAttribute('aria-pressed', String(o.dataset.countryOption === current()));
+            o.disabled = o.dataset.countryOption === off;
+          });
+        },
+      };
     }
-    homeToggle.addEventListener('click', () => {
-      if (!openMenu(homeToggle, homeMenu)) return;
-      homeSearch.value = '';
-      filterHomes('');
-      // The list opens on the country already picked.
-      const on = homeOptions.find((o) => o.dataset.homeOption === home);
-      if (on) homeList.scrollTop = on.offsetTop - homeList.clientHeight / 2 + on.offsetHeight / 2;
-      // A phone's keyboard would cover the list: the search waits for a tap there.
-      if (matchMedia('(pointer: fine)').matches) homeSearch.focus({ preventScroll: true });
-    });
-    homeSearch.addEventListener('input', () => filterHomes(homeSearch.value));
-    homeSearch.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') { e.preventDefault(); homeOptions.find((o) => !o.hidden)?.click(); }
-    });
-    homeMenu.addEventListener('click', (e) => {
-      const o = (e.target as Element).closest<HTMLButtonElement>('[data-home-option]');
-      if (!o) return;
-      closeMenus();
-      setHome(o.dataset.homeOption!);
-      homeToggle.focus({ preventScroll: true });
-    });
+    const homePicker = countryPicker(homeToggle, () => home, setHome);
+    menus.push([curToggle, curMenu]);
     curToggle.addEventListener('click', (e) => { e.preventDefault(); openMenu(curToggle, curMenu); });
     curMenu.addEventListener('click', (e) => {
       const o = (e.target as Element).closest<HTMLButtonElement>('[data-cur-option]');
@@ -456,10 +463,11 @@ const cards = rail.map(card);
       const at = e.target as Node;
       if (!menus.some(([toggle, menu]) => toggle.contains(at) || menu.contains(at))) closeMenus();
     });
+    // Escape puts an open list away first; in the panel, only a second one closes the panel.
     root.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       const open = menus.find(([, menu]) => menu.classList.contains('is-open'));
-      if (open) { closeMenus(); open[0].focus({ preventScroll: true }); }
+      if (open) { e.preventDefault(); closeMenus(); open[0].focus({ preventScroll: true }); }
     });
 
     // --- the rail --------------------------------------------------------------------------
@@ -510,15 +518,14 @@ const cards = rail.map(card);
 
     // --- the panel: the app's compare screen ----------------------------------------------
     const panel = $<HTMLDialogElement>('[data-panel]');
-    const fromSelect = $<HTMLSelectElement>('[data-from-select]', panel);
-    const toSelect = $<HTMLSelectElement>('[data-to-select]', panel);
+    const fromPicker = countryPicker($<HTMLButtonElement>('[data-from-toggle]', panel), () => home, setHome);
+    const toPicker = countryPicker($<HTMLButtonElement>('[data-to-toggle]', panel), () => target ?? '', (code) => { target = code; paintPanel(); });
     const swap = $<HTMLButtonElement>('[data-swap]', panel);
     function paintPanel() {
       if (!target) return;
       const r = ratio(home, target);
-      fromSelect.value = home;
-      toSelect.value = target;
-      [...toSelect.options].forEach((o) => { o.disabled = o.value === home; });
+      fromPicker.paint(target);
+      toPicker.paint(home);
       $<HTMLImageElement>('[data-cover-from]', panel).src = `/countries/${home.toLowerCase()}.webp`;
       $<HTMLImageElement>('[data-cover-to]', panel).src = `/countries/${target.toLowerCase()}.webp`;
       $<HTMLImageElement>('[data-from-flag]', panel).src = `/flags/${home.toLowerCase()}.svg`;
@@ -567,10 +574,6 @@ const cards = rail.map(card);
       if (!panel.open) panel.showModal();
       panel.scrollTop = 0;
     }
-    fromSelect.addEventListener('change', () => {
-      setHome(fromSelect.value);
-    });
-    toSelect.addEventListener('change', () => { target = toSelect.value; paintPanel(); });
     swap.addEventListener('click', () => {
       if (!target || !HOMES.includes(target)) return;
       // The same money, carried across: what the budget buys there becomes the budget,
@@ -583,6 +586,7 @@ const cards = rail.map(card);
       save(); paint();
     });
     $('[data-close]', panel).addEventListener('click', () => panel.close());
+    panel.addEventListener('close', closeMenus);
     // A click on the backdrop (the dialog itself, outside its content) closes it.
     panel.addEventListener('click', (e) => { if (e.target === panel) panel.close(); });
 
