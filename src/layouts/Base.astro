@@ -134,7 +134,8 @@ const qr = await QRCode.toString(getAppUrl(lang), { type: 'svg', margin: 0, erro
         </a>
         <nav id="site-nav" class="nav" aria-label={lang === 'tr' ? 'Ana menü' : 'Main'}>
           <a href={`${home}#features`}>{s.nav.features}</a>
-          <a href={`${home}#privacy`}>{s.nav.privacy}</a>
+          <a href={`${home}#cost`}>{s.nav.compare}</a>
+          <a href={`${home}#pro`}>{s.nav.pricing}</a>
           <a href={`${home}#faq`}>{s.nav.faq}</a>
           {hasBlog && <a href={blogPath(lang)}>{s.nav.blog}</a>}
         </nav>

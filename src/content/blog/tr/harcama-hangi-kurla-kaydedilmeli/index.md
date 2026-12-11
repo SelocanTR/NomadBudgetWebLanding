@@ -65,4 +65,4 @@ Hesaplarınızın, geçmişi olduğu gibi tutması dileğiyle.
 
 ## Kaynaklar
 
-- Avrupa Birliği, [Komisyon Tüzüğü (AB) 2023/1803](https://eur-lex.europa.eu/eli/reg/2023/1803/oj/eng) — IAS 21 *The Effects of Changes in Foreign Exchange Rates*, paragraf 21 ve 23
+- Avrupa Birliği, [Komisyon Tüzüğü (AB) 2023/1803](https://eur-lex.europa.eu/eli/reg/2023/1803/oj/eng), IAS 21 *The Effects of Changes in Foreign Exchange Rates*, paragraf 21 ve 23

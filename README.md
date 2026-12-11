@@ -38,6 +38,15 @@ node scripts/build-og.mjs       # public/og-en.jpg, og-tr.jpg (1200×630 paylaş
 
 Uygulamada küre, sprite ya da mağaza görselleri değişince ikisi yeniden çalıştırılır.
 
+```bash
+node scripts/build-cost.mjs     # src/data/cost.json + public/countries/*.webp, public/flags/*.svg
+```
+
+"Bütçen nerede daha uzun yeter?" bölümünün (`CostSection.astro`, hesap `src/cost/compare.ts`)
+verisi: uygulamanın `price-levels.json`'undan 178 ülke. Komşu ülkeden türetilen (tier E / proxy)
+ülkeler ve kira bilinçli olarak dışarıda. Uygulamada fiyat verisi ya da kapaklar değişince
+yeniden çalıştırılır (`--force` kapakları da yeniden üretir).
+
 ## Yasal sayfalar
 
 `/legal/` ve `/tr/legal/` altında: kullanım koşulları, gizlilik, KVKK, sorumluluk reddi,
@@ -92,7 +101,15 @@ gizliyken ya da hero ekran dışındayken döngü durur.
   panonun görüntüsüne "Waiting for your OK" bölümünü ekleyerek bir tane üretiyor (build-assets
   onu çağırır). Gerçeği `Store/Screenshots/`'a konup `scripts/build-assets.mjs` →
   `SHOTS.capture`'a dosya adı yazılır, betik yeniden çalıştırılır.
+- Rota filminin (v1.2.0) de gerçek görüntüsü yok; `scripts/film-shot.mjs` filmin çizim
+  ölçüleriyle bir kare üretiyor (Türkiye'ye varış: hero'nun küresi yakın çekim, polaroid yığını,
+  ülke hapı, tutar). Küre `.work/film-globe.png`'de saklanır; yoksa dev sunucusu açıkken
+  `globe-still.mjs` ile çekilir. Gerçek ekran görüntüsü gelince `SHOTS.film`'e yazılır. Daha
+  iyisi, özellik bölümüne gerçek bir film MP4'ü koymak.
 - App Store rozeti şu an metin butonu. Apple'ın resmî "Download on the App Store" rozeti
   (Apple Marketing Tools) indirilip `DownloadIcon`/buton yerine konabilir.
 - Android yayınlanınca: `i18n.ts` → `hero.android` metni ve FAQ, Play butonu.
 - `legal/join.html` içindeki `STORE` sabiti (uygulama deposu) hâlâ boş.
+- Yaşam maliyeti panelindeki App Store linkleri `ct=cost-<ev>-<hedef>` taşıyor, ama App Store
+  Connect kampanyayı ancak `pt=` (sağlayıcı jetonu, App Analytics → Campaigns) ile sayar.
+  Jeton alınınca `CostSection.astro`'daki store linkine eklenmeli. Play tarafı `referrer` UTM ile hazır.

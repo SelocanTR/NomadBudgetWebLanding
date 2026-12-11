@@ -36,7 +36,7 @@ Not every country has a cap like that. In some places the deposit is negotiable.
 
 ### The agent's fee
 
-If you find the flat through an agent, the agent gets paid too. Who pays, and how much, again depends on the country. In some places the landlord pays; in others, the tenant. If it's you, that money doesn't come back — and on a one, three or six-month stay, it has to be shared across the whole stay.
+If you find the flat through an agent, the agent gets paid too. Who pays, and how much, again depends on the country. In some places the landlord pays; in others, the tenant. If it's you, that money doesn't come back. And on a one, three or six-month stay, it has to be shared across the whole stay.
 
 ### Rent upfront
 
@@ -75,7 +75,7 @@ Three months later, the deposit comes back. Not all of it:
 - That country's currency fell 5% in the meantime: **−50 units**
 - An international transfer fee: **−10 units**
 
-Of the 1,000-unit deposit, 890 come back. The 110 that don't, plus the 250 agent's fee, add **360 units** to a three-month stay. That's 120 a month — **24%** of the rent.
+Of the 1,000-unit deposit, 890 come back. The 110 that don't, plus the 250 agent's fee, add **360 units** to a three-month stay. That's 120 a month, or **24%** of the rent.
 
 That number may sound familiar. In [my post on the short-term rent premium](/blog/short-term-rent-premium/) I explained why furnished platform flats cost more than local rent. On short stays, that premium can sometimes cost less than a local flat's hidden costs. On long stays it's the other way round: the fee and the losses are shared by more months.
 
@@ -89,7 +89,7 @@ That number may sound familiar. In [my post on the short-term rent premium](/blo
 
 **I photograph the flat when I move in.** I usually do it, so there's no trouble later. Most deposit deductions come down to being able to say "it was already like that" when you leave.
 
-**I divide the total cost by the length of the stay.** Not the monthly rent — the cost including deposit losses and fees, divided by the months I stay. In the end, I'm the one who pays all of it.
+**I divide the total cost by the length of the stay.** Not the monthly rent, but the cost including deposit losses and fees, divided by the months I stay. In the end, I'm the one who pays all of it.
 
 **The part that doesn't come back counts as that country's spending.** A deposit isn't spending. But the 110 units that never come back are part of living there. If I don't put them in that country's wallet, the country looks cheaper than it was.
 

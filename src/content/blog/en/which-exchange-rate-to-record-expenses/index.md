@@ -79,4 +79,4 @@ I wish you a budget that keeps the past exactly as it was.
 
 ## Sources
 
-- European Union, [Commission Regulation (EU) 2023/1803](https://eur-lex.europa.eu/eli/reg/2023/1803/oj/eng) — IAS 21 *The Effects of Changes in Foreign Exchange Rates*, paragraphs 21 and 23
+- European Union, [Commission Regulation (EU) 2023/1803](https://eur-lex.europa.eu/eli/reg/2023/1803/oj/eng), IAS 21 *The Effects of Changes in Foreign Exchange Rates*, paragraphs 21 and 23

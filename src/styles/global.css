@@ -789,9 +789,32 @@ html:not(.at-top) .what .box::before { opacity: .86; }
 
 .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
 .plan { padding: 32px; border-radius: 28px; }
-.plan h3 { font-size: 28px; }
+/* Both names on the Pro badge's height, so the two cards' lines run level. */
+.plan h3 { display: flex; align-items: center; min-height: 34px; font-size: 28px; }
 .plan .tagline { margin-top: 6px; color: var(--muted); }
 .plan .checks { margin-top: 24px; }
+/* The price under the tagline: the figure large, its period beside it; under it the yearly
+   plan and what it saves. The free card keeps the second line's room, so the lists start level. */
+.plan-price { display: flex; align-items: baseline; gap: 6px; margin-top: 20px; color: var(--ink); }
+.plan-price b { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.plan-price span { color: var(--muted); font-size: 16px; font-weight: 600; }
+.plan-sub { margin-top: 8px; color: var(--muted); font-size: 15px; }
+/* Pro shows the price of the period picked over the cards; yearly until a choice is made. */
+.plans[data-period="year"] .plan-for[data-for="month"], .plans[data-period="month"] .plan-for[data-for="year"] { display: none; }
+.plan-period {
+  display: flex; width: fit-content; gap: 4px; margin: 0 auto 24px; padding: 4px; border-radius: 999px;
+  background: var(--surface); box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--border);
+}
+.plan-period button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px;
+  cursor: pointer; background: none; color: var(--ink-soft); font: inherit; font-size: 15px; font-weight: 600;
+  transition: background-color .2s ease, color .2s ease;
+}
+.plan-period button[aria-checked="true"] { background: var(--ink); color: var(--bg); }
+.plan-save {
+  display: inline-flex; align-items: center; min-height: 24px; padding: 0 9px; border-radius: 999px;
+  background: #17A05D; color: #fff; font-size: 13px; font-weight: 700;
+}
 /* Pro wears the app's Pro ring: the four accent colours round its edge, each bleeding
    faintly into the glass from where it sits on the ring (lime at the foot, blue on the
    left, magenta at the top right, orange on the right). Blue reads faintest on the
@@ -1201,6 +1224,7 @@ html:not(.at-top) .what .box::before { opacity: .86; }
 
   .plan { padding: 24px 20px; }
   .plan h3 { font-size: 24px; }
+  .plan-price b { font-size: 34px; }
   .faq details { padding: 0 18px; }
   .faq summary { font-size: 16.5px; padding: 18px 0; gap: 12px; }
   .faq details p { padding: 0 0 20px 36px; font-size: 16px; }

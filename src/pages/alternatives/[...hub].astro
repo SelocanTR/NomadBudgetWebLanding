@@ -21,7 +21,7 @@ const guides = visibleGuides();
 const published = list.some((a) => a.published) || guides.some((g) => g.published);
 const names = list.map((a) => a.name);
 const named = names.length > 4 ? `${names.slice(0, 4).join(', ')} and more` : names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0] ?? 'other apps';
-const title = 'Travel budget apps compared — Nomad Budget';
+const title = 'Travel budget apps compared | Nomad Budget';
 const description = `Nomad Budget next to ${named}: what each is built for, where each is stronger, and how to move your history.`;
 const cover = coverOf('hub');
 const og = cover ? (await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src : undefined;

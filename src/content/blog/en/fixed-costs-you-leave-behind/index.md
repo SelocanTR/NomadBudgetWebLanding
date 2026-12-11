@@ -74,7 +74,7 @@ The invisible country eats 40% of the saving you can see. And that's for someone
 
 **I keep my home.** Having a home I can always go back to makes me feel at ease. So I don't close it, and I keep paying some of its bills. It's a line in my invisible country I pay on purpose.
 
-**I keep home's costs in their own place.** In Nomad Budget, everything I spend in Turkey still goes into my Turkey wallet, wherever I am. That way what the country I'm in costs, and what the invisible country back home costs, show up separately — and together in the total.
+**I keep home's costs in their own place.** In Nomad Budget, everything I spend in Turkey still goes into my Turkey wallet, wherever I am. That way what the country I'm in costs, and what the invisible country back home costs, show up separately, and together in the total.
 
 The car was an easy answer. It was a big, visible tie. The small ties are sneakier. Each one is small, and each one says: leave it for now.
 

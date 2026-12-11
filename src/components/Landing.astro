@@ -4,6 +4,7 @@ import { allPosts, postsIn } from '../blog';
 import Hero from './Hero.astro';
 import { STRIP_TILES } from '../data/strip';
 import PostCard from './PostCard.astro';
+import CostSection from './CostSection.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -19,7 +20,7 @@ const AVATARS = [['avatar_2'], ['avatar_7'], ['avatar_1'], ['avatar_6'], ['avata
  *  slight angle it hangs at. */
 const TAG_ACCENTS = ['lime', 'blue', 'magenta', 'orange'];
 const TAG_TILTS = [-1.2, .8, -.5, 1, -.9, .6];
-const ROUTE_VEHICLES = ['train', 'ferry', 'bus', 'flight', 'car', 'bus', 'train', 'flight'];
+const ROUTE_VEHICLES = ['train', 'ferry', 'bus', 'flight', 'ferry', 'car', 'bus', 'train', 'flight'];
 /** The strip's polaroids lie as if dropped on a table: each its own tilt (degrees) and
  *  lift (px), by its place on the strip, so a tile and its repeat match and the loop is seamless. */
 const TILTS = [-3.5, 2, -1, 3, -2.5, 1.5, -2, 3.5, -1.5, 2.5, -3, 1, -1.5, 3, -2, 0.5, 2, -2.5];
@@ -99,12 +100,15 @@ const latest = postsIn(lang, await allPosts()).slice(0, 3);
             <ul class="checks">
               {f.points.map((p) => <li>{p}</li>)}
             </ul>
+            {f.key === 'compare' && <a class="feature-try" href="#cost">{s.cost.tryIt} ↓</a>}
           </div>
         </article>
       ))}
     </div>
   </div>
 </section>
+
+<CostSection lang={lang} />
 
 <!-- The app's home-screen wash behind the next three sections, glass cards on it. -->
 <div class="wash">
@@ -187,21 +191,42 @@ const latest = postsIn(lang, await allPosts()).slice(0, 3);
         <h2 id="plans-title">{s.plans.title}</h2>
         <p>{s.plans.body}</p>
       </div>
-      <div class="plans">
+      <!-- Monthly or yearly: Pro's price follows the choice (the script under the cards). -->
+      <div class="plan-period" role="radiogroup" aria-label={s.plans.period.label}>
+        <button type="button" role="radio" aria-checked="false" data-period="month">{s.plans.period.month}</button>
+        <button type="button" role="radio" aria-checked="true" data-period="year">{s.plans.period.year} <span class="plan-save">{s.plans.period.save}</span></button>
+      </div>
+      <div class="plans" data-plans data-period="year">
         <article class="plan glass c-lime">
           <h3>{s.plans.free.name}</h3>
           <p class="tagline">{s.plans.free.tagline}</p>
+          <p class="plan-price"><b>{s.plans.free.price[0]}</b> <span>{s.plans.free.price[1]}</span></p>
+          <p class="plan-sub">{s.plans.free.sub}</p>
           <ul class="checks">{s.plans.free.items.map((i) => <li>{i}</li>)}</ul>
         </article>
         <article class="plan plan-pro glass c-blue">
           <h3 class="pro-badge"><img src="/art/pro.webp" width="34" height="34" alt="" loading="lazy" />{s.plans.pro.name}</h3>
           <p class="tagline">{s.plans.pro.tagline}</p>
+          {(['month', 'year'] as const).map((k) => (
+            <div class="plan-for" data-for={k}>
+              <p class="plan-price"><b>{s.plans.pro[k][0]}</b> <span>{s.plans.pro[k][1]}</span></p>
+              <p class="plan-sub">{s.plans.pro[k][2]}</p>
+            </div>
+          ))}
           <ul class="checks">{s.plans.pro.items.map((i) => <li>{i}</li>)}</ul>
         </article>
       </div>
       <p class="plans-note">{s.plans.note}</p>
     </div>
   </section>
+  <script>
+    const plans = document.querySelector<HTMLElement>('[data-plans]');
+    const choices = [...document.querySelectorAll<HTMLButtonElement>('[data-period]')].filter((b) => b.tagName === 'BUTTON');
+    for (const b of choices) b.addEventListener('click', () => {
+      plans!.dataset.period = b.dataset.period;
+      for (const o of choices) o.setAttribute('aria-checked', String(o === b));
+    });
+  </script>
 
   <section class="section tight" id="faq" aria-labelledby="faq-title">
     <div class="container">

@@ -182,7 +182,7 @@ export const GUIDES: Guide[] = [
         h2: 'Where it gets hard abroad',
         list: [
           '**Entering on the spot.** A coffee costs five seconds to pay and a minute to log on a phone spreadsheet. Entries pile up for “later”, and later gets lost.',
-          '**The rate of the day.** To convert each entry at the rate of the day it was paid, you need a rate per row. Google Sheets can fetch one with `GOOGLEFINANCE("CURRENCY:EURUSD", "price", A2)`, which returns a small table you then have to unpack — for every row, every currency.',
+          '**The rate of the day.** To convert each entry at the rate of the day it was paid, you need a rate per row. Google Sheets can fetch one with `GOOGLEFINANCE("CURRENCY:EURUSD", "price", A2)`, which returns a small table you then have to unpack, for every row and every currency.',
           '**Many currencies at once.** Euro, lira, baht and dollars in one sheet means a currency column, a rate column and a converted column, and every summary has to use the converted one.',
           '**Countries, not just currencies.** France and Spain share the euro; a currency column alone can’t tell you what each country cost.',
           '**No signal.** Phone spreadsheets cope offline, but not always gracefully.',
@@ -191,7 +191,7 @@ export const GUIDES: Guide[] = [
       {
         h2: 'What an app takes off your hands',
         body: [
-          'A travel budget app is built for the moment at the till: amount, category, done. [Nomad Budget](app) puts each country in its own wallet in its own currency, keeps the [exchange rate of the day](/#faq) with every entry, and adds everything up in your main currency — no formulas. It works offline and syncs later, and it draws your route and each country’s cost on a [globe](/#features).',
+          'A travel budget app is built for the moment at the till: amount, category, done. [Nomad Budget](app) puts each country in its own wallet in its own currency, keeps the [exchange rate of the day](/#faq) with every entry, and adds everything up in your main currency, with no formulas. It works offline and syncs later, and it draws your route and each country’s cost on a [globe](/#features).',
         ],
       },
       {
@@ -215,7 +215,7 @@ export const GUIDES: Guide[] = [
     kicker: 'Guide',
     title: 'Using Revolut or Wise abroad? How to see what each country really costs',
     description:
-      'Multi-currency cards show what went through the card. What they can’t show — cash, other cards, one currency across several countries — and a simple routine for the whole picture.',
+      'Multi-currency cards show what went through the card. What they can’t show (cash, other cards, one currency across several countries), and a simple routine for the whole picture.',
     coverAlt: 'A stylised payment card and a small globe on the counter of a street-food stall at dusk, a separate pile of copper coins beside them.',
     intro: [
       'Revolut and Wise are favourites of people who live abroad: accounts in many currencies, a card that pays in the local one, and a notification for every payment. It is tempting to treat the card’s app as your budget.',
@@ -243,7 +243,7 @@ export const GUIDES: Guide[] = [
       {
         h2: 'A routine that fills the gaps',
         list: [
-          'Keep paying with the card — it is still one of the cheapest ways to pay abroad. (Why the rate and fees matter: [where your money goes when you pay abroad](/blog/exchange-rates-card-fees-dcc/).)',
+          'Keep paying with the card; it is still one of the cheapest ways to pay abroad. (Why the rate and fees matter: [where your money goes when you pay abroad](/blog/exchange-rates-card-fees-dcc/).)',
           'Log cash on the spot in a travel budget app: amount and category, in the currency you paid in.',
           'Once a month, download your Revolut or Wise statement and import it into [Nomad Budget](app). It knows both statement layouts, asks which wallet each account’s entries belong to, keeps the rate of each entry’s day, and shows you a summary before anything is saved.',
           'Look at the whole: one total in your main currency, and on the [globe](/#features), what each country cost.',

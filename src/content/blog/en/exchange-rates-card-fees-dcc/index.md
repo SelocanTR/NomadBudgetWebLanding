@@ -24,7 +24,7 @@ The gap wasn't huge. But it was there, and I couldn't explain it. Somewhere betw
 
 > "Beware of little expenses; a small leak will sink a great ship."
 >
-> — Benjamin Franklin, *The Way to Wealth* (1758)
+> Benjamin Franklin, *The Way to Wealth* (1758)
 
 It took me years to find every leak. Today I move between countries for one, three or six months at a time, and I still see the same leaks everywhere. The only difference is that now I know where they are.
 
@@ -38,7 +38,7 @@ That conversion doesn't use the rate you see on the news. Your bank takes the ca
 
 On one coffee, the difference is nothing. Over a year of coffees, groceries and rent, it's the same margin, again and again.
 
-These days I use my Turkish bank cards alongside an international platform like Wise. Services like this start from the mid-market rate — the midpoint between the buy and sell rates — and show their fee separately. Which one is cheaper depends on the country and the amount. The real win is seeing what you pay.
+These days I use my Turkish bank cards alongside an international platform like Wise. Services like this start from the mid-market rate (the midpoint between the buy and sell rates) and show their fee separately. Which one is cheaper depends on the country and the amount. The real win is seeing what you pay.
 
 ### ATM fees
 
@@ -72,7 +72,7 @@ Say you spend 1,000 units a month. That's 12,000 units a year.
 
 240 + 120 + 60 = **420 units.**
 
-That's almost half a month of living, gone, without buying a single thing. And that's before the exchange rate itself moves — which is a story for another post.
+That's almost half a month of living, gone, without buying a single thing. And that's before the exchange rate itself moves, which is a story for another post.
 
 ## What I do now
 
@@ -82,7 +82,7 @@ That's almost half a month of living, gone, without buying a single thing. And t
 
 **I withdraw cash rarely, and in bigger amounts.** When every withdrawal has a fixed fee, a few large withdrawals cost less than many small ones. If an ATM shows a fee, I cancel and try another bank's machine.
 
-**I stay longer.** When you stay somewhere for one to six months, you stop living like a tourist and your spending settles into a rhythm. Working from home all the time kills my motivation — I need change — so cafés are a kind of office for me. I keep trying new ones, always looking for quiet places with comfortable seats. Some days I eat out, some days I cook. When spending repeats like this, it's much easier to see what each card and each ATM is doing to you.
+**I stay longer.** When you stay somewhere for one to six months, you stop living like a tourist and your spending settles into a rhythm. Working from home all the time kills my motivation. I need change, so cafés are a kind of office for me. I keep trying new ones, always looking for quiet places with comfortable seats. Some days I eat out, some days I cook. When spending repeats like this, it's much easier to see what each card and each ATM is doing to you.
 
 **I record every expense at that day's rate.** If you convert last month's rent at today's rate, you never see what it really cost you. That's why, when I built Nomad Budget, I insisted that every entry is stored at the exchange rate of the day it was paid.
 

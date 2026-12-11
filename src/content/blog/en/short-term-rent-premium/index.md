@@ -56,7 +56,7 @@ People assume you can't negotiate on a platform. You can.
 
 On Airbnb, a host can answer a message you send before booking with a special offer: a custom price, different dates, or another of their places. So saying you'd like to stay longer and asking for a monthly price is something the platform itself is built for.
 
-There's one line not to cross: taking the payment off the platform. Airbnb's rules say reservations must be made on Airbnb, and a host asking you to pay outside it breaks those rules — it can be a sign of fraud. "Let's skip the platform, it'll be cheaper" sounds tempting. Until something goes wrong, and you have no protection left.
+There's one line not to cross: taking the payment off the platform. Airbnb's rules say reservations must be made on Airbnb, and a host asking you to pay outside it breaks those rules. It can be a sign of fraud. "Let's skip the platform, it'll be cheaper" sounds tempting. Until something goes wrong, and you have no protection left.
 
 I do. Short stay or long, it doesn't matter: I always try to bring the price down a little.
 

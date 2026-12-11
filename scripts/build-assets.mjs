@@ -111,6 +111,7 @@ const SHOTS = {
   budget: 'IMG_0197.PNG',    // the dashboard, dark, with the monthly budget bar
   // Payment capture (v1.0.4) has no capture of its own yet: capture-shot.mjs makes one
   // from the dashboard, run below. Name the real one here once it is in Store/Screenshots.
+  // The trip film (v1.2.0) likewise: film-shot.mjs draws one of its frames, run below.
 };
 /**
  * Status-bar clutter painted out, per capture, as [left, top, width, height] in the
@@ -139,6 +140,7 @@ for (const [name, file] of Object.entries(SHOTS)) {
   await sharp(input).resize(720).webp({ quality: 82 }).toFile(`${OUT}/shots/${name}.webp`);
 }
 if (!SHOTS.capture) await import('./capture-shot.mjs');
+if (!SHOTS.film) await import('./film-shot.mjs');
 
 // --- illustrations ------------------------------------------------------------------------
 for (const name of ['slide-money', 'slide-plan', 'slide-journey', 'import', 'all-set', 'pro', 'reminders']) {

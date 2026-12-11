@@ -1,0 +1,619 @@
+---
+// "Where does your budget go further?" — the app's free index comparison on the landing:
+// a sentence with the visitor's country and budget in it, a rail of polaroids with what the
+// same average basket costs elsewhere, and a panel shaped like the app's compare screen,
+// ending in the app. The first paint is built here for the page's default home; the
+// script below takes over from there with the same arithmetic (src/cost/compare.ts).
+import { STRINGS, appStoreUrl, playStoreUrl, type Lang } from '../i18n';
+import {
+  COST, COUNTRIES, GROUP_EMOJI, HOMES, MONEY_CHOICES, band, delta, tone, money, railFor, ratio, round2, pairStrength,
+} from '../cost/compare';
+import '../styles/cost.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = STRINGS[lang];
+const c = s.cost;
+const locale = lang === 'tr' ? 'tr-TR' : 'en-US';
+
+const home = lang === 'tr' ? 'TR' : 'US';
+const budget = COUNTRIES[home].b!;
+const currency = COUNTRIES[home].c!;
+const rail = railFor(home, 'fav');
+const byName = (a: string, b: string) => COUNTRIES[a].n[lang].localeCompare(COUNTRIES[b].n[lang], locale);
+const homes = [...HOMES].sort(byName);
+const all = Object.keys(COUNTRIES).sort(byName);
+const numberOnly = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+/** A name as the country search compares it: lower case, without accents. */
+const fold = (text: string) => text.toLocaleLowerCase(locale).normalize('NFD').replace(/\p{M}/gu, '');
+const symbol = (cur: string) =>
+  new Intl.NumberFormat(locale, { style: 'currency', currency: cur, currencyDisplay: 'narrowSymbol' })
+    .formatToParts(0).find((p) => p.type === 'currency')?.value ?? cur;
+/** Whether this locale writes the symbol before the number ($3,100) or after it (3.100 €). */
+const symbolFirst = (cur: string) => {
+  const parts = new Intl.NumberFormat(locale, { style: 'currency', currency: cur }).formatToParts(1);
+  return parts.findIndex((p) => p.type === 'currency') < parts.findIndex((p) => p.type === 'integer');
+};
+const presets = [0.5, 1, 2].map((k) => round2(budget * k));
+/** The currencies the amount can be written in: the home's own, then these. */
+const curOptions = [...new Set([currency, ...MONEY_CHOICES])];
+const TILTS = [-2, 1.5, -1, 2, -1.5, 1, -2.5, 1.5];
+
+
+/** What the script needs to say things; the markup carries the rest. */
+const i18n = {
+  lang, locale, perMonth: c.perMonth, cardAria: c.cardAria, bands: c.bands, groups: c.groups,
+  cheaper: c.cheaper, dearer: c.dearer, copied: c.panel.copied, share: c.panel.share, shareText: c.panel.shareText,
+  appStore: appStoreUrl(lang), play: playStoreUrl(lang),
+};
+
+const card = (code: string) => {
+  const r = ratio(home, code);
+  return {
+    code,
+    cc: code.toLowerCase(),
+    name: COUNTRIES[code].n[lang],
+    amount: money(round2(budget * r), currency, locale),
+    delta: delta(r, lang),
+    band: band(r),
+    tone: tone(r),
+    level: pairStrength(home, code),
+    aria: c.cardAria.replace('{to}', COUNTRIES[code].n[lang]).replace('{home}', COUNTRIES[home].n[lang]),
+  };
+};
+const cards = rail.map(card);
+---
+
+<section class="section cost" id="cost" aria-labelledby="cost-title" data-i18n={JSON.stringify(i18n)} data-home={home}>
+  <div class="container">
+    <div class="section-head center">
+      <p class="kicker">{c.kicker}</p>
+      <h2 id="cost-title">{c.title}</h2>
+      <p>{c.lede}</p>
+    </div>
+
+    <form class="cost-sentence" onsubmit="return false">
+      <span>{c.sentence[0]}</span>
+      <!-- Where you live: a list that drops down like the quick amounts, a search on top. -->
+      <span class="cost-pick">
+        <button type="button" class="cost-chip cost-home" data-home-toggle aria-haspopup="true" aria-expanded="false" aria-controls="cost-homes">
+          <span class="sr-only">{c.homeLabel}: </span>
+          <img class="cost-flag" data-home-flag src={`/flags/${home.toLowerCase()}.svg`} width="24" height="16" alt="" />
+          <span data-home-name>{COUNTRIES[home].n[lang]}</span>
+          <svg class="cost-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <span class="cost-menu cost-menu-long" id="cost-homes" data-home-menu role="group" aria-label={c.homeLabel}>
+          <input class="cost-search" data-home-search type="search" autocomplete="off" placeholder={c.search} aria-label={c.search} />
+          <span class="cost-menu-list" data-home-list>
+            {homes.map((h) => (
+              <button type="button" class="cost-preset cost-option" data-home-option={h} data-fold={fold(COUNTRIES[h].n[lang])} aria-pressed={h === home ? 'true' : 'false'}>
+                <img class="cost-flag" src={`/flags/${h.toLowerCase()}.svg`} width="20" height="14" alt="" loading="lazy" />{COUNTRIES[h].n[lang]}
+              </button>
+            ))}
+          </span>
+          <span class="cost-empty" data-home-empty hidden>{c.noMatch}</span>
+        </span>
+      </span>
+      <span>{c.sentence[1]}</span>
+      <!-- The amount, and the quick amounts that drop down under it while it has focus. -->
+      <span class="cost-amount" data-amount-wrap>
+        <label class="cost-chip cost-amount-chip" data-symbol-first={symbolFirst(currency) ? '' : undefined}>
+          <span class="sr-only">{c.amountLabel}</span>
+          <input data-budget type="text" inputmode="numeric" autocomplete="off" value={numberOnly.format(budget)} size="7" aria-controls="cost-presets" aria-expanded="false" />
+          <!-- The symbol is a picker too: the amount in the home's money, or in dollars, euros or pounds. -->
+          <button type="button" class="cost-cur" data-cur-toggle aria-haspopup="true" aria-expanded="false" aria-controls="cost-curs" aria-label={c.currencyLabel}>
+            <span data-cur>{symbol(currency)}</span>
+            <svg class="cost-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </label>
+        <span class="cost-presets" id="cost-presets" data-presets role="group" aria-label={c.amountLabel}>
+          {presets.map((p) => <button type="button" class="cost-preset" data-preset={p} aria-pressed={p === budget ? 'true' : 'false'}>{money(p, currency, locale)}</button>)}
+        </span>
+        <span class="cost-menu" id="cost-curs" data-cur-menu role="group" aria-label={c.currencyLabel}>
+          {curOptions.map((k) => <button type="button" class="cost-preset" data-cur-option={k} aria-pressed={k === currency ? 'true' : 'false'}>{symbol(k)} {k}</button>)}
+        </span>
+      </span>
+      <span>{c.sentence[2]}</span>
+    </form>
+
+    <div class="cost-sorts" role="radiogroup" aria-label={c.sorts.label}>
+      <button type="button" role="radio" aria-checked="true" data-sort="fav">{c.sorts.fav}</button>
+      <button type="button" role="radio" aria-checked="false" data-sort="cheap">{c.sorts.cheap}</button>
+      <button type="button" role="radio" aria-checked="false" data-sort="dear">{c.sorts.dear}</button>
+    </div>
+
+    <ul class="cost-rail" data-rail>
+      {cards.map((k, i) => (
+        <li style={`--tilt: ${TILTS[i % TILTS.length]}deg`}>
+          <button type="button" class="cost-card" data-code={k.code} aria-label={k.aria}>
+            <span class="cost-photo"><img data-photo src={`/countries/${k.cc}.webp`} width="480" height="360" alt="" loading="lazy" decoding="async" /></span>
+            <span class="cost-cap">
+              <span class="cost-top">
+                <span class="cost-place"><img class="cost-flag" data-flag src={`/flags/${k.cc}.svg`} width="20" height="14" alt="" loading="lazy" /><span data-name>{k.name}</span></span>
+                <span class="cost-strength" data-strength data-level={k.level} title={c.strength}><i></i><i></i><i></i><i></i><i></i></span>
+              </span>
+              <span class="cost-meta">
+                <span class="cost-value"><b data-amount>{k.amount}</b><small>{c.perMonth}</small></span>
+                <span class="cost-badge" data-badge data-band={k.band} data-tone={k.tone}>{k.delta}</span>
+              </span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <template data-card>
+      <li>
+        <button type="button" class="cost-card">
+          <span class="cost-photo"><img data-photo width="480" height="360" alt="" loading="lazy" decoding="async" /></span>
+          <span class="cost-cap">
+            <span class="cost-top">
+              <span class="cost-place"><img class="cost-flag" data-flag width="20" height="14" alt="" loading="lazy" /><span data-name></span></span>
+              <span class="cost-strength" data-strength title={c.strength}><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span class="cost-meta">
+              <span class="cost-value"><b data-amount></b><small>{c.perMonth}</small></span>
+              <span class="cost-badge" data-badge></span>
+            </span>
+          </span>
+        </button>
+      </li>
+    </template>
+  </div>
+
+  <dialog class="cost-panel" data-panel aria-labelledby="cp-title">
+    <div class="cp-hero" aria-hidden="true">
+      <img data-cover-from width="480" height="360" alt="" />
+      <img data-cover-to width="480" height="360" alt="" />
+    </div>
+    <button type="button" class="cp-close" data-close aria-label={c.panel.close}>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+    </button>
+    <div class="cp-body">
+      <h3 id="cp-title" class="sr-only" data-title></h3>
+      <div class="cp-pick">
+        <label class="cp-end">
+          <span class="cp-end-label">{c.panel.from}</span>
+          <img class="cp-flag" data-from-flag width="44" height="44" alt="" />
+          <span class="cp-end-name"><span data-from-name></span><svg class="cost-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          <select data-from-select aria-label={c.panel.from}>
+            {homes.map((h) => <option value={h}>{COUNTRIES[h].n[lang]}</option>)}
+          </select>
+        </label>
+        <button type="button" class="cp-swap" data-swap aria-label={c.panel.swap}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h12m0 0-3-3m3 3-3 3M16 13H4m0 0 3-3m-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <label class="cp-end">
+          <span class="cp-end-label">{c.panel.to}</span>
+          <img class="cp-flag" data-to-flag width="44" height="44" alt="" />
+          <span class="cp-end-name"><span data-to-name></span><svg class="cost-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          <select data-to-select aria-label={c.panel.to}>
+            {all.map((h) => <option value={h}>{COUNTRIES[h].n[lang]}</option>)}
+          </select>
+        </label>
+      </div>
+
+      <div class="cp-total">
+        <p class="cp-total-label">{c.panel.estimated}</p>
+        <div class="cp-total-row">
+          <b data-from-amount></b>
+          <span class="cost-badge" data-total-badge></span>
+          <b data-to-amount></b>
+        </div>
+        <p class="cp-basis">{c.panel.basis}</p>
+      </div>
+
+      <p class="cp-widest"><span>{c.panel.widest}</span> <b data-widest></b></p>
+
+      <div class="cp-groups">
+        <p class="cp-groups-head"><span>{c.panel.byGroup}</span><span class="cp-legend">{c.strength}</span></p>
+        <ul data-rows>
+          {c.groups.map((g, i) => (
+            <li>
+              <span class="cp-emoji" aria-hidden="true">{GROUP_EMOJI[i]}</span>
+              <span class="cp-group">{g}</span>
+              <span class="cp-bar" aria-hidden="true"><i data-bar></i></span>
+              <span class="cost-badge" data-row-badge></span>
+              <span class="cost-strength" data-row-strength><i></i><i></i><i></i><i></i><i></i></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <p class="cp-source">{c.panel.source.replace('{year}', String(COST.asOf))}</p>
+      <button type="button" class="cp-share" data-share>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M4 11v4.5A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5V11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <span data-share-label>{c.panel.share}</span>
+      </button>
+
+      <div class="cp-cta">
+        <div class="cp-shot" aria-hidden="true"><img src="/shots/compare.webp" width="720" height="1558" alt="" loading="lazy" decoding="async" /></div>
+        <div class="cp-cta-copy">
+          <h4>{c.panel.ctaTitle}</h4>
+          <p>{c.panel.ctaBody}</p>
+          <div class="cp-stores">
+            <a class="btn btn-lime btn-small" data-store="ios" href={appStoreUrl(lang)} rel="noopener">App Store</a>
+            <a class="btn btn-lime btn-small" data-store="android" href={playStoreUrl(lang)} rel="noopener">Google Play</a>
+          </div>
+          <p class="cp-pro">{c.panel.ctaPro}</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  import {
+    COUNTRIES, HOMES, MONEY_CHOICES, RATES, band, delta, tone, groupRatios, money, pairStrength, railFor, ratio, round2, widestGroup, type Sort,
+  } from '../cost/compare';
+
+  const root = document.querySelector<HTMLElement>('#cost');
+  if (root) init(root);
+
+  function init(root: HTMLElement) {
+    const t = JSON.parse(root.dataset.i18n!) as {
+      lang: 'en' | 'tr'; locale: string; perMonth: string; cardAria: string; bands: string[]; groups: string[];
+      cheaper: string; dearer: string; copied: string; share: string; shareText: string; appStore: string; play: string;
+    };
+    const $ = <T extends Element = HTMLElement>(sel: string, el: ParentNode = root) => el.querySelector<T>(sel)!;
+    const $$ = <T extends Element = HTMLElement>(sel: string, el: ParentNode = root) => [...el.querySelectorAll<T>(sel)];
+    const name = (code: string) => COUNTRIES[code].n[t.lang];
+    const store = {
+      get: (k: string) => { try { return localStorage.getItem(`nb-cost-${k}`); } catch { return null; } },
+      set: (k: string, v: string) => { try { localStorage.setItem(`nb-cost-${k}`, v); } catch { /* private mode */ } },
+    };
+    const fmtNumber = new Intl.NumberFormat(t.locale, { maximumFractionDigits: 0 });
+    const symbol = (cur: string) =>
+      new Intl.NumberFormat(t.locale, { style: 'currency', currency: cur, currencyDisplay: 'narrowSymbol' })
+        .formatToParts(0).find((p) => p.type === 'currency')?.value ?? cur;
+
+    // --- state: where the visitor lives, what they spend, how the rail is sorted, and the
+    // country open in the panel. The page's language decides the first guess at home;
+    // the English page asks the browser for its region.
+    const params = new URLSearchParams(location.search);
+    const isHome = (c: string | null): c is string => !!c && HOMES.includes(c);
+    const guess = () => {
+      if (t.lang === 'tr') return 'TR';
+      const region = (navigator.languages ?? [navigator.language]).map((l) => l.split('-')[1]?.toUpperCase()).find(isHome);
+      return region ?? root.dataset.home!;
+    };
+    const fromParam = params.get('from')?.toUpperCase() ?? null;
+    let home = isHome(fromParam) ? fromParam : isHome(store.get('home')) ? store.get('home')! : guess();
+    // A currency picked by hand, kept when home changes; none: the home's own.
+    const isMoney = (c: string | null | undefined): c is string => !!c && c in RATES;
+    const curParam = params.get('cur')?.toUpperCase();
+    let picked: string | null = isHome(fromParam) ? (isMoney(curParam) ? curParam : null) : isMoney(store.get('cur')) ? store.get('cur') : null;
+    const homeCur = () => COUNTRIES[home].c!;
+    const cur = () => picked ?? homeCur();
+    const fx = (n: number, from: string, to: string) => (n * RATES[to]) / RATES[from];
+    /** The home's typical month, in the money it is written in. */
+    const base = () => round2(fx(COUNTRIES[home].b!, homeCur(), cur()));
+    /** A budget is remembered per home and per currency it was written in. */
+    const budgetKey = () => (picked ? `budget-${home}-${picked}` : `budget-${home}`);
+    const savedBudget = Number(store.get(budgetKey()));
+    const paramBudget = Number(params.get('b'));
+    let budget = paramBudget > 0 && isHome(fromParam) ? paramBudget : savedBudget > 0 ? savedBudget : base();
+    let sort: Sort = 'fav';
+    let target: string | null = null;
+
+    const amount = (n: number) => money(n, cur(), t.locale);
+    const save = () => { store.set('home', home); store.set('cur', picked ?? ''); store.set(budgetKey(), String(budget)); };
+
+    // --- the sentence ---------------------------------------------------------------------
+    const budgetInput = $<HTMLInputElement>('[data-budget]');
+    const homeToggle = $<HTMLButtonElement>('[data-home-toggle]');
+    const homeMenu = $('[data-home-menu]');
+    const homeList = $('[data-home-list]');
+    const homeSearch = $<HTMLInputElement>('[data-home-search]');
+    const homeOptions = $$<HTMLButtonElement>('[data-home-option]', homeMenu);
+    const curToggle = $<HTMLButtonElement>('[data-cur-toggle]');
+    const curMenu = $('[data-cur-menu]');
+    function paintSentence() {
+      homeOptions.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.homeOption === home)));
+      $<HTMLImageElement>('[data-home-flag]').src = `/flags/${home.toLowerCase()}.svg`;
+      $('[data-home-name]').textContent = name(home);
+      $('[data-cur]').textContent = symbol(cur());
+      const parts = new Intl.NumberFormat(t.locale, { style: 'currency', currency: cur() }).formatToParts(1);
+      budgetInput.parentElement!.toggleAttribute('data-symbol-first',
+        parts.findIndex((p) => p.type === 'currency') < parts.findIndex((p) => p.type === 'integer'));
+      curMenu.replaceChildren(...[...new Set([homeCur(), ...MONEY_CHOICES])].map((k) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cost-preset';
+        b.dataset.curOption = k;
+        b.textContent = `${symbol(k)} ${k}`;
+        b.setAttribute('aria-pressed', String(k === cur()));
+        return b;
+      }));
+      if (document.activeElement !== budgetInput) budgetInput.value = fmtNumber.format(budget);
+      const typical = base();
+      $$<HTMLButtonElement>('[data-preset]').forEach((b, i) => {
+        const p = round2(typical * [0.5, 1, 2][i]);
+        b.dataset.preset = String(p);
+        b.textContent = amount(p);
+        b.setAttribute('aria-pressed', String(p === budget));
+      });
+    }
+    // The sentence stays on one line: from the stylesheet's size down, a pixel at a time,
+    // until it fits; below 15px the home chip gives up its name for its flag first.
+    const sentence = $('.cost-sentence');
+    function fitSentence() {
+      sentence.style.fontSize = '';
+      sentence.classList.remove('is-compact');
+      let size = parseFloat(getComputedStyle(sentence).fontSize);
+      const over = () => sentence.scrollWidth > sentence.clientWidth + 1;
+      while (over() && size > 15) { size -= 1; sentence.style.fontSize = `${size}px`; }
+      if (over()) sentence.classList.add('is-compact');
+      while (over() && size > 11) { size -= 0.5; sentence.style.fontSize = `${size}px`; }
+    }
+    new ResizeObserver(() => fitSentence()).observe(sentence.parentElement!);
+    // Inter arrives after the first measure and is wider than the fallback.
+    document.fonts?.ready.then(fitSentence);
+
+    function setHome(code: string) {
+      home = code;
+      if (picked === homeCur()) picked = null;
+      const saved = Number(store.get(budgetKey()));
+      budget = saved > 0 ? saved : base();
+      save(); paint();
+    }
+    // Another currency: the same money, written in it.
+    function setCurrency(code: string) {
+      const from = cur();
+      picked = code === homeCur() ? null : code;
+      budget = Math.max(1, round2(fx(budget, from, cur())));
+      save(); paint();
+    }
+    budgetInput.addEventListener('input', () => {
+      const n = Number(budgetInput.value.replace(/\D/g, ''));
+      if (n > 0) { budget = Math.min(n, 1e10); save(); paint(); }
+    });
+    budgetInput.addEventListener('blur', () => { budgetInput.value = fmtNumber.format(budget); });
+
+    // The quick amounts: open while the amount has focus, gone once one is picked or
+    // focus leaves. A press on one keeps focus in the input, so the list does not close
+    // under the finger before the click lands.
+    const amountWrap = $('[data-amount-wrap]');
+    const setOpen = (open: boolean) => {
+      amountWrap.classList.toggle('is-open', open);
+      budgetInput.setAttribute('aria-expanded', String(open));
+    };
+    budgetInput.addEventListener('focus', () => { setOpen(true); budgetInput.select(); });
+    amountWrap.addEventListener('focusout', (e) => {
+      if (!amountWrap.contains(e.relatedTarget as Node | null)) setOpen(false);
+    });
+    budgetInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' || e.key === 'Enter') { setOpen(false); budgetInput.blur(); }
+    });
+    $('[data-presets]').addEventListener('pointerdown', (e) => {
+      if ((e.target as Element).closest('[data-preset]')) e.preventDefault();
+    });
+    root.addEventListener('click', (e) => {
+      const p = (e.target as Element).closest<HTMLButtonElement>('[data-preset]');
+      if (!p) return;
+      budget = Number(p.dataset.preset); save(); paint();
+      setOpen(false);
+      budgetInput.blur();
+    });
+
+    // The country and the currency drop down the same way, one list open at a time; a
+    // press outside or Escape puts it away.
+    const menus: [HTMLButtonElement, HTMLElement][] = [[homeToggle, homeMenu], [curToggle, curMenu]];
+    function closeMenus() {
+      for (const [toggle, menu] of menus) { menu.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); }
+    }
+    function openMenu(toggle: HTMLButtonElement, menu: HTMLElement) {
+      const opening = !menu.classList.contains('is-open');
+      closeMenus();
+      setOpen(false);
+      if (opening) {
+        menu.classList.add('is-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        // Centred under its chip, but never past the screen's edges.
+        menu.style.setProperty('--shift', '0px');
+        const r = menu.getBoundingClientRect(), edge = 12;
+        const shift = r.left < edge ? edge - r.left : r.right > innerWidth - edge ? innerWidth - edge - r.right : 0;
+        menu.style.setProperty('--shift', `${shift}px`);
+      }
+      return opening;
+    }
+    const fold = (text: string) => text.toLocaleLowerCase(t.locale).normalize('NFD').replace(/\p{M}/gu, '');
+    function filterHomes(query: string) {
+      const q = fold(query.trim());
+      let shown = 0;
+      homeOptions.forEach((o) => { o.hidden = !!q && !o.dataset.fold!.includes(q); if (!o.hidden) shown++; });
+      $('[data-home-empty]', homeMenu).hidden = shown > 0;
+    }
+    homeToggle.addEventListener('click', () => {
+      if (!openMenu(homeToggle, homeMenu)) return;
+      homeSearch.value = '';
+      filterHomes('');
+      // The list opens on the country already picked.
+      const on = homeOptions.find((o) => o.dataset.homeOption === home);
+      if (on) homeList.scrollTop = on.offsetTop - homeList.clientHeight / 2 + on.offsetHeight / 2;
+      // A phone's keyboard would cover the list: the search waits for a tap there.
+      if (matchMedia('(pointer: fine)').matches) homeSearch.focus({ preventScroll: true });
+    });
+    homeSearch.addEventListener('input', () => filterHomes(homeSearch.value));
+    homeSearch.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); homeOptions.find((o) => !o.hidden)?.click(); }
+    });
+    homeMenu.addEventListener('click', (e) => {
+      const o = (e.target as Element).closest<HTMLButtonElement>('[data-home-option]');
+      if (!o) return;
+      closeMenus();
+      setHome(o.dataset.homeOption!);
+      homeToggle.focus({ preventScroll: true });
+    });
+    curToggle.addEventListener('click', (e) => { e.preventDefault(); openMenu(curToggle, curMenu); });
+    curMenu.addEventListener('click', (e) => {
+      const o = (e.target as Element).closest<HTMLButtonElement>('[data-cur-option]');
+      if (!o) return;
+      closeMenus();
+      setCurrency(o.dataset.curOption!);
+      curToggle.focus({ preventScroll: true });
+    });
+    document.addEventListener('pointerdown', (e) => {
+      const at = e.target as Node;
+      if (!menus.some(([toggle, menu]) => toggle.contains(at) || menu.contains(at))) closeMenus();
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const open = menus.find(([, menu]) => menu.classList.contains('is-open'));
+      if (open) { closeMenus(); open[0].focus({ preventScroll: true }); }
+    });
+
+    // --- the rail --------------------------------------------------------------------------
+    const rail = $('[data-rail]');
+    const template = $<HTMLTemplateElement>('[data-card]');
+    const TILTS = [-2, 1.5, -1, 2, -1.5, 1, -2.5, 1.5];
+    function fillCard(el: HTMLElement, code: string) {
+      const r = ratio(home, code);
+      const button = $<HTMLButtonElement>('.cost-card', el);
+      button.dataset.code = code;
+      button.setAttribute('aria-label', t.cardAria.replace('{to}', name(code)).replace('{home}', name(home)));
+      const photo = $<HTMLImageElement>('[data-photo]', el);
+      const src = `/countries/${code.toLowerCase()}.webp`;
+      if (!photo.src.endsWith(src)) photo.src = src;
+      $<HTMLImageElement>('[data-flag]', el).src = `/flags/${code.toLowerCase()}.svg`;
+      $('[data-name]', el).textContent = name(code);
+      $('[data-amount]', el).textContent = amount(round2(budget * r));
+      const badge = $('[data-badge]', el);
+      badge.textContent = delta(r, t.lang);
+      badge.dataset.band = String(band(r));
+      badge.dataset.tone = tone(r);
+      badge.title = t.bands[band(r)];
+      $('[data-strength]', el).dataset.level = String(pairStrength(home, code));
+    }
+    function paintRail() {
+      const codes = railFor(home, sort);
+      const items = $$('li', rail);
+      codes.forEach((code, i) => {
+        let li = items[i];
+        if (!li) {
+          li = (template.content.firstElementChild!.cloneNode(true) as HTMLElement);
+          rail.append(li);
+        }
+        li.style.setProperty('--tilt', `${TILTS[i % TILTS.length]}deg`);
+        fillCard(li, code);
+      });
+      items.slice(codes.length).forEach((li) => li.remove());
+    }
+    $$<HTMLButtonElement>('[data-sort]').forEach((b) => b.addEventListener('click', () => {
+      sort = b.dataset.sort as Sort;
+      $$('[data-sort]').forEach((o) => o.setAttribute('aria-checked', String(o === b)));
+      paintRail();
+    }));
+    rail.addEventListener('click', (e) => {
+      const card = (e.target as Element).closest<HTMLElement>('.cost-card');
+      if (card) open(card.dataset.code!);
+    });
+
+    // --- the panel: the app's compare screen ----------------------------------------------
+    const panel = $<HTMLDialogElement>('[data-panel]');
+    const fromSelect = $<HTMLSelectElement>('[data-from-select]', panel);
+    const toSelect = $<HTMLSelectElement>('[data-to-select]', panel);
+    const swap = $<HTMLButtonElement>('[data-swap]', panel);
+    function paintPanel() {
+      if (!target) return;
+      const r = ratio(home, target);
+      fromSelect.value = home;
+      toSelect.value = target;
+      [...toSelect.options].forEach((o) => { o.disabled = o.value === home; });
+      $<HTMLImageElement>('[data-cover-from]', panel).src = `/countries/${home.toLowerCase()}.webp`;
+      $<HTMLImageElement>('[data-cover-to]', panel).src = `/countries/${target.toLowerCase()}.webp`;
+      $<HTMLImageElement>('[data-from-flag]', panel).src = `/flags/${home.toLowerCase()}.svg`;
+      $<HTMLImageElement>('[data-to-flag]', panel).src = `/flags/${target.toLowerCase()}.svg`;
+      $('[data-from-name]', panel).textContent = name(home);
+      $('[data-to-name]', panel).textContent = name(target);
+      $('[data-title]', panel).textContent = `${name(home)} → ${name(target)}`;
+      $('[data-from-amount]', panel).textContent = amount(budget);
+      $('[data-to-amount]', panel).textContent = amount(round2(budget * r));
+      const total = $('[data-total-badge]', panel);
+      total.textContent = delta(r, t.lang);
+      total.dataset.band = String(band(r));
+      total.dataset.tone = tone(r);
+      // Only somewhere that can be home can swap into the "From" seat.
+      swap.disabled = !HOMES.includes(target);
+
+      const w = widestGroup(home, target);
+      $('[data-widest]', panel).textContent =
+        `${t.groups[w.index]}: ${delta(w.ratio, t.lang).replace(/^[+−±]/, '')} ${w.ratio < 1 ? t.cheaper : t.dearer}`;
+
+      const level = pairStrength(home, target);
+      const rows = $$('[data-rows] li', panel);
+      groupRatios(home, target).forEach((gr, i) => {
+        const row = rows[i];
+        const b = $('[data-row-badge]', row);
+        b.textContent = delta(gr, t.lang);
+        b.dataset.band = String(band(gr));
+        b.dataset.tone = tone(gr);
+        // A diverging bar from the middle: log scale, a third or three times fills a side.
+        const x = Math.max(-1, Math.min(1, Math.log(gr) / Math.log(3)));
+        const bar = $('[data-bar]', row);
+        bar.style.width = `${Math.abs(x) * 50}%`;
+        bar.dataset.side = x < 0 ? 'cheaper' : 'dearer';
+        $('[data-row-strength]', row).dataset.level = String(level);
+      });
+
+      // The stores, with where this visitor came from in the campaign fields.
+      const campaign = `cost-${home}-${target}`.toLowerCase();
+      $<HTMLAnchorElement>('[data-store="ios"]', panel).href = `${t.appStore}?ct=${campaign}&mt=8`;
+      $<HTMLAnchorElement>('[data-store="android"]', panel).href =
+        `${t.play}&referrer=${encodeURIComponent(`utm_source=nomadbudgetapp.com&utm_medium=web&utm_campaign=${campaign}`)}`;
+    }
+    function open(code: string) {
+      target = code;
+      paintPanel();
+      if (!panel.open) panel.showModal();
+      panel.scrollTop = 0;
+    }
+    fromSelect.addEventListener('change', () => {
+      setHome(fromSelect.value);
+    });
+    toSelect.addEventListener('change', () => { target = toSelect.value; paintPanel(); });
+    swap.addEventListener('click', () => {
+      if (!target || !HOMES.includes(target)) return;
+      // The same money, carried across: what the budget buys there becomes the budget,
+      // in the new home's currency.
+      // A currency picked by hand stays, so only the prices move.
+      const carried = budget * ratio(home, target) * (picked ? 1 : COUNTRIES[target].x! / COUNTRIES[home].x!);
+      [home, target] = [target, home];
+      if (picked === homeCur()) picked = null;
+      budget = round2(carried);
+      save(); paint();
+    });
+    $('[data-close]', panel).addEventListener('click', () => panel.close());
+    // A click on the backdrop (the dialog itself, outside its content) closes it.
+    panel.addEventListener('click', (e) => { if (e.target === panel) panel.close(); });
+
+    const shareButton = $<HTMLButtonElement>('[data-share]', panel);
+    shareButton.addEventListener('click', async () => {
+      if (!target) return;
+      const url = new URL(location.pathname, location.origin);
+      url.searchParams.set('from', home);
+      url.searchParams.set('to', target);
+      url.searchParams.set('b', String(budget));
+      if (picked) url.searchParams.set('cur', picked);
+      url.hash = 'cost';
+      const text = t.shareText.replace('{home}', name(home)).replace('{to}', name(target)).replace('{delta}', delta(ratio(home, target), t.lang));
+      try {
+        if (navigator.share) { await navigator.share({ text, url: url.href }); return; }
+        await navigator.clipboard.writeText(`${text} ${url.href}`);
+        $('[data-share-label]', panel).textContent = t.copied;
+        setTimeout(() => { $('[data-share-label]', panel).textContent = t.share; }, 2000);
+      } catch { /* dismissed */ }
+    });
+
+    function paint() {
+      paintSentence();
+      fitSentence();
+      paintRail();
+      if (panel.open) paintPanel();
+    }
+    paint();
+
+    // A shared link opens straight onto its comparison.
+    const toParam = params.get('to')?.toUpperCase();
+    if (toParam && COUNTRIES[toParam] && toParam !== home) open(toParam);
+  }
+</script>

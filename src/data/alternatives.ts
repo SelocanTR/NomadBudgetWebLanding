@@ -159,7 +159,7 @@ export const ALTERNATIVES: Alternative[] = [
       free: 'Up to 25 items; more with an in-app purchase',
     },
     theyDoBetter: [
-      'A daily budget that recalculates what you can spend today from what is left — Nomad Budget’s budgets are monthly, or daily per category and country with Pro.',
+      'A daily budget that recalculates what you can spend today from what is left. Nomad Budget’s budgets are monthly, or daily per category and country with Pro.',
       'Receipt photos attached to an entry.',
       'Multiple tags on one entry.',
       'It ran on iPad; Nomad Budget is made for phones, iPhone and Android.',
@@ -317,7 +317,7 @@ export const ALTERNATIVES: Alternative[] = [
       'Nomad Budget is narrower: an expense tracker made for money spent across countries, without a bank connection. Here is how the two compare for someone on the move.',
     ],
     pickThem:
-      'Toshl suits you if you want your whole financial life in one place — accounts, bank sync, bills — on iPhone, Android and the web.',
+      'Toshl suits you if you want your whole financial life in one place (accounts, bank sync, bills) on iPhone, Android and the web.',
     pickUs:
       'Nomad Budget suits you if what you need to follow is spending across countries: a wallet per country, the rate of each day, one total, and what each country cost you.',
     row: {
@@ -346,7 +346,7 @@ export const ALTERNATIVES: Alternative[] = [
     weDoDifferently: [
       'Built for life across countries: a wallet per country in its own currency, created from where you are.',
       'Every entry keeps the [exchange rate of its own day](/#faq).',
-      'No bank connection at all, by design — it works the same with cash, foreign cards and any bank in any country.',
+      'No bank connection at all, by design: it works the same with cash, foreign cards and any bank in any country.',
       'A [3D globe](/#features) of your route and of what each country cost you.',
       'The cost of your own way of living in another country, from [official price levels](/blog/does-geo-arbitrage-work/).',
       'Unlimited wallets and currencies in the free version.',
@@ -464,7 +464,7 @@ export const ALTERNATIVES: Alternative[] = [
       'Labels for slicing your spending in more ways.',
     ],
     weDoDifferently: [
-      'A wallet for every country, created from where you are, in that country’s currency — and unlimited wallets in the free version.',
+      'A wallet for every country, created from where you are, in that country’s currency, and unlimited wallets in the free version.',
       'Every entry keeps the [exchange rate of its own day](/#faq).',
       'No bank connection, by design: it works the same with cash, foreign cards and any bank in any country.',
       'A [3D globe](/#features) of your route and of what each country cost you.',
@@ -496,7 +496,7 @@ export const ALTERNATIVES: Alternative[] = [
       'Nomad Budget starts from the other end: instead of tagging a trip onto your everyday finances, every country you stay in has its own wallet. Here is how the two compare.',
     ],
     pickThem:
-      'Money Lover suits you if you want one app for your whole financial life — bills, debts, savings — and occasionally a trip on top of it.',
+      'Money Lover suits you if you want one app for your whole financial life (bills, debts, savings) and occasionally a trip on top of it.',
     pickUs:
       'Nomad Budget suits you if travel is your everyday life: a wallet per country in its own currency, the rate of each day kept, one total, and a globe of where your money went.',
     row: {

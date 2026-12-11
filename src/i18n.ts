@@ -21,6 +21,17 @@ export const playStoreUrl = (lang: Lang) =>
  *  corner's code holds, since the phone that scans it may be either. */
 export const getAppUrl = (lang: Lang) => `${SITE}/get/${lang === 'tr' ? '?l=tr' : ''}`;
 
+/**
+ * Pro's prices as the App Store lists them (US and Turkey storefronts, checked 2026-12-08),
+ * the one place the site states them. Change them here when the store's change; the store
+ * shows every other country its own. `save`: the yearly plan against twelve months.
+ */
+export const PRO_PRICES: Record<Lang, { month: string; year: string; save: number }> = {
+  en: { month: '$4.99', year: '$39.99', save: 33 },
+  tr: { month: '₺249,99', year: '₺1.999,99', save: 33 },
+};
+const P = PRO_PRICES;
+
 export const pathFor = (lang: Lang) => (lang === 'tr' ? '/tr/' : '/');
 export const blogPath = (lang: Lang) => `${pathFor(lang)}blog/`;
 export const postPath = (lang: Lang, slug: string) => `${blogPath(lang)}${slug}/`;
@@ -58,7 +69,7 @@ type Blog = {
 export type Strings = {
   locale: string;
   meta: { title: string; description: string; ogAlt: string };
-  nav: { features: string; privacy: string; faq: string; blog: string; download: string; langName: string; otherLang: string };
+  nav: { features: string; compare: string; pricing: string; faq: string; blog: string; download: string; langName: string; otherLang: string };
   hero: {
     eyebrow: string;
     /** The eyebrow on a phone: one audience at a time, rolling through these. */
@@ -76,6 +87,48 @@ export type Strings = {
   };
   what: { title: string; body: string };
   features: { eyebrow: string; title: string; items: Feature[] };
+  /** The cost-of-living section: average price levels, the app's free index comparison. */
+  cost: {
+    kicker: string;
+    title: string;
+    lede: string;
+    /** The sentence the controls sit in: [before home, between home and amount, after amount]. */
+    sentence: [string, string, string];
+    homeLabel: string;
+    amountLabel: string;
+    currencyLabel: string;
+    /** The country list's search field, and what it says when nothing matches. */
+    search: string;
+    noMatch: string;
+    sorts: { label: string; fav: string; cheap: string; dear: string };
+    perMonth: string;
+    /** "{to}", "{home}". */
+    cardAria: string;
+    bands: [string, string, string, string, string];
+    groups: [string, string, string, string, string, string];
+    cheaper: string;
+    dearer: string;
+    strength: string;
+    panel: {
+      from: string;
+      to: string;
+      swap: string;
+      close: string;
+      estimated: string;
+      basis: string;
+      widest: string;
+      byGroup: string;
+      source: string;
+      share: string;
+      copied: string;
+      /** "{home}", "{to}", "{delta}". */
+      shareText: string;
+      ctaTitle: string;
+      ctaBody: string;
+      ctaPro: string;
+    };
+    tryIt: string;
+  };
   more: { title: string; items: Card[] };
   steps: { title: string; items: { title: string; body: string }[] };
   audience: { title: string; body: string; items: { title: string; body: string }[] };
@@ -83,8 +136,12 @@ export type Strings = {
   plans: {
     title: string;
     body: string;
-    free: { name: string; tagline: string; items: string[] };
-    pro: { name: string; tagline: string; items: string[] };
+    /** The monthly / yearly choice over the cards: it changes Pro's price. `save`: the yearly side's badge. */
+    period: { label: string; month: string; year: string; save: string };
+    /** `price`: the figure and the words after it; `sub`: the line under it. */
+    free: { name: string; tagline: string; price: [string, string]; sub: string; items: string[] };
+    /** Pro's price on each side of the choice: the figure, its period, the line under it. */
+    pro: { name: string; tagline: string; month: [string, string, string]; year: [string, string, string]; items: string[] };
     note: string;
   };
   /** `ask`: the line under the questions, then the words of the mail link after it. */
@@ -104,12 +161,12 @@ export type Strings = {
 const en: Strings = {
   locale: 'en_US',
   meta: {
-    title: 'Nomad Budget — Multi-Currency Expense Tracker for Digital Nomads',
+    title: 'Nomad Budget: Multi-Currency Expense Tracker for Digital Nomads',
     description:
       'Nomad Budget is an expense tracker app for digital nomads, expats and long-term travellers: one wallet per country in its own currency, one total in yours, and your journey on a 3D globe.',
     ogAlt: 'Nomad Budget: a globe with a travel route and what each country cost',
   },
-  nav: { features: 'Features', privacy: 'Privacy', faq: 'FAQ', blog: 'Blog', download: 'Download', langName: 'English', otherLang: 'Türkçe' },
+  nav: { features: 'Features', compare: 'Compare countries', pricing: 'Pricing', faq: 'FAQ', blog: 'Blog', download: 'Download', langName: 'English', otherLang: 'Türkçe' },
   hero: {
     eyebrow: 'For digital nomads, expats and long-term travellers',
     audiences: ['For digital nomads', 'For expats', 'For long-term travellers'],
@@ -159,7 +216,7 @@ const en: Strings = {
         badge: { art: 'autopilot', label: 'Autopilot' },
         title: ['Let the app', 'do the typing.'],
         body:
-          'On Android, Nomad Budget reads the payment notifications of the bank and wallet apps you pick; on iPhone, set up an automation once and every Apple Pay payment and bank text message is handed to it as it happens — the amount, the currency and the shop, waiting for your OK. Country detection files each entry in the country you’re in, and a reminder nudges you on the days you forget.',
+          'On Android, Nomad Budget reads the payment notifications of the bank and wallet apps you pick; on iPhone, set up an automation once and every Apple Pay payment and bank text message is handed to it as it happens, with the amount, the currency and the shop, waiting for your OK. Country detection files each entry in the country you’re in, and a reminder nudges you on the days you forget.',
         points: ['Bank notifications, texts and Apple Pay', 'Nothing saved until you confirm', 'What is caught stays on your phone'],
       },
       {
@@ -172,13 +229,22 @@ const en: Strings = {
         points: ['Countries fill in as you go', 'Your route, stop by stop', 'Filter by year, the last 12 months, a trip or how you travelled'],
       },
       {
+        key: 'film',
+        shot: 'film',
+        accent: 'magenta',
+        title: ['Your trip,', 'as a film.'],
+        body:
+          'Pick a trip or a whole year and Nomad Budget turns it into a short vertical video. The globe flies your route stop by stop, a polaroid drops at every arrival with your own photo on it, and each country shows its days and what it cost you. With music and sound, ready for Reels, TikTok or Shorts.',
+        points: ['Your own photos on the polaroids', 'Save it or share it as a video', 'Made on your phone; your photos never leave it'],
+      },
+      {
         key: 'compare',
         shot: 'compare',
         accent: 'orange',
         title: ['Compare countries', 'before you go.'],
         body:
-          'Thinking about your next base? Nomad Budget prices your own spending pattern in another country, category by category — so the comparison is about how you live, not a generic index. Lived in both? See what you actually spent in each, side by side.',
-        points: ['World Bank and Eurostat price levels, rent included', 'Your own basket, not an average one', 'See where you’d spend less — and on what'],
+          'Thinking about your next base? Nomad Budget prices your own spending pattern in another country, category by category, so the comparison is about how you live, not a generic index. Lived in both? See what you actually spent in each, side by side.',
+        points: ['World Bank and Eurostat price levels, rent included', 'Your own basket, not an average one', 'See where you’d spend less, and on what'],
       },
       {
         key: 'crossings',
@@ -186,7 +252,7 @@ const en: Strings = {
         accent: 'lime',
         title: ['Every border,', 'on a timeline.'],
         body:
-          'Add how you got there — plane, train, bus, ferry or car — and your crossings line up on a timeline, with a digital passport of every country you have spent money in.',
+          'Add how you got there (plane, train, bus, ferry or car) and your crossings line up on a timeline, with a digital passport of every country you have spent money in.',
         points: ['Plane, train, bus, ferry, car', 'A passport of your countries', 'Crossings filtered by country'],
       },
       {
@@ -195,7 +261,7 @@ const en: Strings = {
         accent: 'blue',
         title: ['Know your pace', 'before the month ends.'],
         body:
-          'Your spending pace compares this month with the last one while it’s still happening, so you can slow down in time — not find out afterwards.',
+          'Your spending pace compares this month with the last one while it’s still happening, so you can slow down in time instead of finding out afterwards.',
         points: ['This month against the last', 'Countries and goals at a glance', 'Every month back to your first'],
       },
       {
@@ -209,12 +275,49 @@ const en: Strings = {
       },
     ],
   },
+  cost: {
+    kicker: 'Cost of living',
+    title: 'Where does your budget go further?',
+    lede: 'The same average basket, priced in 178 countries and shown in your own currency.',
+    sentence: ['I live in', 'and spend', 'a month.'],
+    homeLabel: 'Where you live',
+    amountLabel: 'What you spend a month',
+    currencyLabel: 'Currency',
+    search: 'Search countries',
+    noMatch: 'No country by that name',
+    sorts: { label: 'Show', fav: 'Nomad favourites', cheap: 'Cheapest', dear: 'Most expensive' },
+    perMonth: '/mo',
+    cardAria: 'Compare {to} with {home}',
+    bands: ['much cheaper', 'cheaper', 'about the same', 'dearer', 'much dearer'],
+    groups: ['Groceries', 'Restaurants & hotels', 'Transport', 'Recreation', 'Health', 'Phone & internet'],
+    cheaper: 'cheaper',
+    dearer: 'dearer',
+    strength: 'How sure the numbers are',
+    panel: {
+      from: 'From',
+      to: 'To',
+      swap: 'Swap the two countries',
+      close: 'Close',
+      estimated: 'Estimated per month',
+      basis: 'Your budget, as an average household’s basket, priced in both.',
+      widest: 'Biggest gap',
+      byGroup: 'By group',
+      source: 'Price levels: World Bank ICP 2021, Eurostat HICP, rolled forward to {year}. Compare as ratios only.',
+      share: 'Share this comparison',
+      copied: 'Link copied',
+      shareText: '{home} → {to}: an average basket costs {delta}. Nomad Budget',
+      ctaTitle: 'That’s an average household. What about you?',
+      ctaBody: 'Nomad Budget reprices what you actually spend, category by category, at another country’s prices, so the comparison is about how you live.',
+      ctaPro: 'The price index is free; comparing with your own spending is part of Pro.',
+    },
+    tryIt: 'Try it with your budget',
+  },
   more: {
     title: 'And everything a traveller needs',
     items: [
       { art: 'slide-money', title: 'Shared wallets', body: 'Travelling with someone? Invite them by QR code or a link, with edit or view-only access. Everyone logs into the same place and sees the same numbers.' },
       { art: 'slide-plan', title: 'Goals', body: 'Put money aside for the next trip or a winter somewhere warm, and watch the goal fill up.' },
-      { art: 'reminders', title: 'Recurring bills', body: 'Rent, subscriptions, insurance — set them once and they record themselves when they’re due.' },
+      { art: 'reminders', title: 'Recurring bills', body: 'Rent, subscriptions, insurance: set them once and they record themselves when they’re due.' },
       { art: 'import', title: 'Bring your history', body: 'Moving from another app? Import a CSV or Excel file. The file is read on your phone, never uploaded.' },
       { art: 'all-set', title: 'Works offline', body: 'No signal on the train? Entries are saved on the device and sync when you’re back online.' },
       { art: 'slide-journey', title: 'Many languages', body: 'In your language, including English, Turkish, Spanish, French, Russian and Arabic, with light and dark themes.' },
@@ -235,7 +338,7 @@ const en: Strings = {
       { title: 'Digital nomads', body: 'A new country every month or two, and one clear number at the end of it.' },
       { title: 'Expats', body: 'A salary in one currency, a life in another, and family back home.' },
       { title: 'Long-term travellers', body: 'Months on the road, a budget to stretch, and a route worth remembering.' },
-      { title: 'Two-country lives', body: 'Half the year here, half there — two wallets, one total.' },
+      { title: 'Two-country lives', body: 'Half the year here, half there. Two wallets, one total.' },
       { title: 'Geo-arbitrage & FIRE', body: 'Find out where your own lifestyle costs less before you move.' },
       { title: 'Couples & travel partners', body: 'One shared wallet for the trip, your own wallets for the rest.' },
     ],
@@ -247,20 +350,24 @@ const en: Strings = {
     items: [
       { title: 'No bank connection', body: 'Nomad Budget never asks for your bank login or card details. Payments caught from your bank’s messages are handled on your phone and wait for your OK.' },
       { title: 'Your data isn’t sold', body: 'No ads, no data brokers, no third-party analytics. Usage is measured on our own server, never with your amounts or notes.' },
-      { title: 'Location stays coarse', body: 'Only the country is read, to pick the right wallet. Your position is never stored or read in the background.' },
+      { title: 'It stays on your phone', body: 'Only the country is read, to pick the right wallet; your position is never stored or read in the background. Trip films are made on your phone, and your photos never leave it.' },
       { title: 'Yours to delete', body: 'Try it without an account, and delete your account and all its data from inside the app at any time.' },
     ],
   },
   plans: {
+    period: { label: 'Billing period', month: 'Monthly', year: 'Yearly', save: `Save ${P.en.save}%` },
     title: 'Free to use. Pro when you want more.',
     body: 'Keeping records is never limited. Pro adds the insight on top of them.',
     free: {
       name: 'Free',
       tagline: 'Everything you need to track spending across countries',
+      price: ['$0', 'forever'],
+      sub: 'Try it without an account',
       items: [
         'Unlimited entries, wallets and currencies',
         'Total in your main currency',
         'The satellite globe, route, crossings and passport',
+        'Films of your trips and your year, to share',
         'Official price levels for countries worldwide',
         'Your countries ranked by what they cost you',
         'A monthly budget with alerts',
@@ -271,16 +378,19 @@ const en: Strings = {
     pro: {
       name: 'Pro',
       tagline: 'Insight built from your own spending',
+      month: [P.en.month, '/ month', 'Billed every month'],
+      year: [P.en.year, '/ year', 'Starts with a free trial'],
       items: [
         'Country comparison built from your own spending',
         'What a month in a country would cost you',
         'Category and country budgets with alerts',
         'Export every transaction as CSV',
         'Globe themes: a paper map, a miniature world and a portolan after Piri Reis',
+        'Films in the Pro themes, with or without the logo',
         'Unlimited goals, recurring transactions and shared wallets',
       ],
     },
-    note: 'Pro is an optional in-app subscription, monthly or yearly; the yearly plan starts with a free trial. If it ends, nothing you recorded is lost.',
+    note: 'Pro is an optional in-app subscription, monthly or yearly; the yearly plan starts with a free trial. If it ends, nothing you recorded is lost. Prices are the US App Store’s; the store shows yours in your own currency.',
   },
   faq: {
     eyebrow: 'FAQ',
@@ -302,7 +412,7 @@ const en: Strings = {
       },
       {
         q: 'Does it connect to my bank?',
-        a: 'No. Nomad Budget never asks for bank logins or card details. You log what you spend yourself, or let Autopilot catch your Apple Pay payments and bank text messages for you to confirm — which also means it works with cash, foreign cards and any bank in any country.',
+        a: 'No. Nomad Budget never asks for bank logins or card details. You log what you spend yourself, or let Autopilot catch your Apple Pay payments and bank text messages for you to confirm. That also means it works with cash, foreign cards and any bank in any country.',
       },
       {
         q: 'Does it work offline?',
@@ -325,6 +435,10 @@ const en: Strings = {
         a: 'New looks for the globe, with Pro: a paper map with landmark stickers, a miniature world of tiny trees and buildings, and a portolan chart after Piri Reis’s 1513 map. Your route, countries and costs stay the same on every one. The realistic satellite globe is free, and if Pro ends the globe goes back to it; nothing you recorded is lost.',
       },
       {
+        q: 'Can I share my trip as a video?',
+        a: 'Yes. Pick a trip or a whole year and Nomad Budget makes a short vertical film of it: the globe flies your route, your own photos drop in as polaroids, and each country shows its days and its cost, with music. Save it or share it to Reels, TikTok or Shorts. The film is made on your phone and your photos never leave it. Making and sharing films is free; with Pro you can also film in the Pro globe themes and take the logo off.',
+      },
+      {
         q: 'How does the country comparison work?',
         a: 'It takes what you actually spend by category and prices it in another country using official price levels from the World Bank (ICP 2021) and Eurostat. If you have lived in both countries, it also shows what you actually spent in each. The general price index is free; the comparison built from your own basket is part of Pro.',
       },
@@ -334,7 +448,7 @@ const en: Strings = {
       },
       {
         q: 'Is it free?',
-        a: 'Yes. Recording expenses, wallets, currencies, the globe, a monthly budget and offline use are free. The free plan includes one shared wallet, one goal and three recurring bills. Pro is an optional in-app subscription that adds insight built from your own spending, category and country budgets, globe themes, and no limits on those three.',
+        a: `Yes. Recording expenses, wallets, currencies, the globe, trip films, a monthly budget and offline use are free. The free plan includes one shared wallet, one goal and three recurring bills. Pro is an optional in-app subscription that adds insight built from your own spending, category and country budgets, globe themes, and no limits on those three. It costs ${P.en.month} a month or ${P.en.year} a year on the US App Store, and the yearly plan starts with a free trial; the store shows the price in your own currency.`,
       },
       {
         q: 'Is Nomad Budget available on Android?',
@@ -369,8 +483,8 @@ const en: Strings = {
   notFound: { title: 'This page took a wrong turn.', body: 'The page you’re looking for isn’t here.', home: 'Back to the start' },
   blog: {
     title: 'Money on the road',
-    lede: 'Exchange rates, card fees, rent and the everyday costs of a life across borders — from the maker of Nomad Budget.',
-    metaTitle: 'Blog — Nomad Budget',
+    lede: 'Exchange rates, card fees, rent and the everyday costs of a life across borders, from the maker of Nomad Budget.',
+    metaTitle: 'Blog | Nomad Budget',
     metaDescription:
       'Exchange rates, card fees, rent and the everyday costs of living as a digital nomad, from the maker of Nomad Budget.',
     empty: 'The first posts are on their way.',
@@ -381,7 +495,7 @@ const en: Strings = {
     aboutAuthor: 'About the author',
     authorTagline: 'A designer who chases financial freedom by traveling · Digital Nomad',
     authorBio:
-      'Designer and maker of Nomad Budget. I’ve been living as a digital nomad since 2020, and I built this app because tracking money in several currencies at once never worked for me — not in my head, and not in the expense apps I tried.',
+      'Designer and maker of Nomad Budget. I’ve been living as a digital nomad since 2020, and I built this app because tracking money in several currencies at once never worked for me: not in my head, and not in the expense apps I tried.',
     authorMore: 'More of my writing on Medium',
     cta: {
       title: 'Every country in its own currency',
@@ -404,12 +518,12 @@ const en: Strings = {
 const tr: Strings = {
   locale: 'tr_TR',
   meta: {
-    title: 'Nomad Budget — Dijital Göçebeler için Çok Para Birimli Harcama Takibi',
+    title: 'Nomad Budget: Dijital Göçebeler için Çok Para Birimli Harcama Takibi',
     description:
       'Nomad Budget; dijital göçebeler, yurt dışında yaşayanlar ve uzun süre seyahat edenler için bir harcama takip uygulaması: her ülkeye kendi para biriminde bir cüzdan, senin para biriminde tek toplam ve 3B kürede yolculuğun.',
     ogAlt: 'Nomad Budget: seyahat rotası ve her ülkenin maliyeti gösterilen bir küre',
   },
-  nav: { features: 'Özellikler', privacy: 'Gizlilik', faq: 'SSS', blog: 'Blog', download: 'İndir', langName: 'Türkçe', otherLang: 'English' },
+  nav: { features: 'Özellikler', compare: 'Ülkeleri karşılaştır', pricing: 'Fiyatlar', faq: 'SSS', blog: 'Blog', download: 'İndir', langName: 'Türkçe', otherLang: 'English' },
   hero: {
     eyebrow: 'Dijital göçebeler ve gurbetçiler için',
     audiences: ['Dijital göçebeler için', 'Gurbetçiler için', 'Uzun süre gezenler için'],
@@ -459,7 +573,7 @@ const tr: Strings = {
         badge: { art: 'autopilot', label: 'Otopilot' },
         title: ['Yazma işini', 'uygulamaya bırak.'],
         body:
-          'Android’de Nomad Budget seçtiğin banka ve cüzdan uygulamalarının ödeme bildirimlerini okur; iPhone’da bir otomasyonu bir kez kur, her Apple Pay ödemesi ve banka SMS’i olduğu anda ona gelir — tutar, para birimi ve dükkân, senin onayını bekler. Ülke algılama her kaydı bulunduğun ülkeye koyar, unuttuğun günlerde de bir hatırlatma seni dürter.',
+          'Android’de Nomad Budget seçtiğin banka ve cüzdan uygulamalarının ödeme bildirimlerini okur; iPhone’da bir otomasyonu bir kez kur, her Apple Pay ödemesi ve banka SMS’i olduğu anda ona gelir; tutar, para birimi ve dükkân senin onayını bekler. Ülke algılama her kaydı bulunduğun ülkeye koyar, unuttuğun günlerde de bir hatırlatma seni dürter.',
         points: ['Banka bildirimleri, SMS ve Apple Pay', 'Onaylamadan hiçbir şey kaydedilmez', 'Yakalanan her şey telefonunda kalır'],
       },
       {
@@ -470,6 +584,15 @@ const tr: Strings = {
         body:
           'Her kayıt nerede yapıldığını hatırlar. Ülkeler sen gezdikçe dolar, rotan bir duraktan diğerine kendiliğinden çizilir ve her durak sana kaça mal olduğunu gösterir. Maliyet görünümüne geç, her ülkeyi gerçekte ne tuttuğuna göre gör. Pro ile küre bir kâğıt haritaya, minyatür bir dünyaya ya da Piri Reis’ten esinlenen bir portolana dönüşür.',
         points: ['Gezdikçe dolan ülkeler', 'Durak durak rotan', 'Yıla, son 12 aya, geziye ya da ulaşıma göre süz'],
+      },
+      {
+        key: 'film',
+        shot: 'film',
+        accent: 'magenta',
+        title: ['Seyahatin,', 'bir film.'],
+        body:
+          'Bir seyahat ya da bütün bir yıl seç, Nomad Budget onu kısa, dikey bir videoya çevirsin. Küre rotanı durak durak uçarak çizer, her varışta kendi fotoğrafınla bir polaroid düşer, her ülke kaç gün kaldığını ve sana kaça mal olduğunu gösterir. Müziği ve sesiyle Reels, TikTok ya da Shorts için hazır.',
+        points: ['Polaroidlerde kendi fotoğrafların', 'Kaydet ya da video olarak paylaş', 'Telefonunda yapılır; fotoğrafların oradan çıkmaz'],
       },
       {
         key: 'compare',
@@ -486,7 +609,7 @@ const tr: Strings = {
         accent: 'lime',
         title: ['Her sınır geçişi', 'bir zaman çizelgesinde.'],
         body:
-          'Oraya nasıl gittiğini ekle — uçak, tren, otobüs, feribot ya da araba — geçişlerin bir zaman çizelgesine dizilsin; para harcadığın her ülke dijital pasaportunda dursun.',
+          'Oraya nasıl gittiğini ekle (uçak, tren, otobüs, feribot ya da araba), geçişlerin bir zaman çizelgesine dizilsin; para harcadığın her ülke dijital pasaportunda dursun.',
         points: ['Uçak, tren, otobüs, feribot, araba', 'Ülkelerinin pasaportu', 'Ülkeye göre geçişler'],
       },
       {
@@ -509,12 +632,49 @@ const tr: Strings = {
       },
     ],
   },
+  cost: {
+    kicker: 'Yaşam maliyeti',
+    title: 'Bütçen nerede daha uzun yeter?',
+    lede: 'Aynı ortalama sepet, 178 ülkenin fiyatlarıyla ve senin para biriminde.',
+    sentence: ['Yaşadığım ülke', 've ayda', 'harcıyorum.'],
+    homeLabel: 'Yaşadığın ülke',
+    amountLabel: 'Aylık harcaman',
+    currencyLabel: 'Para birimi',
+    search: 'Ülke ara',
+    noMatch: 'Bu adla bir ülke yok',
+    sorts: { label: 'Göster', fav: 'Nomad favorileri', cheap: 'En ucuz', dear: 'En pahalı' },
+    perMonth: '/ay',
+    cardAria: '{to} ile {home} karşılaştır',
+    bands: ['çok daha ucuz', 'daha ucuz', 'aşağı yukarı aynı', 'daha pahalı', 'çok daha pahalı'],
+    groups: ['Market', 'Restoran ve konaklama', 'Ulaşım', 'Eğlence ve kültür', 'Sağlık', 'Telefon ve internet'],
+    cheaper: 'daha ucuz',
+    dearer: 'daha pahalı',
+    strength: 'Rakamlar ne kadar sağlam',
+    panel: {
+      from: 'Nereden',
+      to: 'Nereye',
+      swap: 'İki ülkeyi yer değiştir',
+      close: 'Kapat',
+      estimated: 'Tahmini aylık',
+      basis: 'Bütçen, ortalama bir hanenin sepeti olarak iki ülkede de fiyatlandı.',
+      widest: 'En büyük fark',
+      byGroup: 'Kategoriye göre',
+      source: 'Fiyat seviyeleri: Dünya Bankası ICP 2021, Eurostat HICP, {year} yılına taşındı. Yalnız oran olarak karşılaştırılır.',
+      share: 'Bu karşılaştırmayı paylaş',
+      copied: 'Link kopyalandı',
+      shareText: '{home} → {to}: ortalama sepet {delta}. Nomad Budget',
+      ctaTitle: 'Bu ortalama bir hane. Ya sen?',
+      ctaBody: 'Nomad Budget senin gerçek harcamanı kategori kategori, seçtiğin ülkenin fiyatlarıyla yeniden hesaplar; karşılaştırma ortalamaya göre değil, senin yaşayışına göre olur.',
+      ctaPro: 'Fiyat endeksi ücretsiz; kendi harcamanla karşılaştırma Pro’nun parçası.',
+    },
+    tryIt: 'Kendi bütçenle dene',
+  },
   more: {
     title: 'Ve bir gezginin ihtiyacı olan her şey',
     items: [
       { art: 'slide-money', title: 'Paylaşılan cüzdanlar', body: 'Biriyle mi seyahat ediyorsun? QR koduyla ya da linkle, düzenleme veya yalnızca görüntüleme yetkisiyle davet et; herkes aynı yere girer, aynı rakamları görür.' },
       { art: 'slide-plan', title: 'Hedefler', body: 'Sıradaki gezi ya da sıcak bir yerde geçecek kış için para ayır, hedefin dolduğunu izle.' },
-      { art: 'reminders', title: 'Tekrarlayan ödemeler', body: 'Kira, abonelikler, sigorta — bir kez kur, zamanı gelince kendiliğinden kaydedilsin.' },
+      { art: 'reminders', title: 'Tekrarlayan ödemeler', body: 'Kira, abonelikler, sigorta: bir kez kur, zamanı gelince kendiliğinden kaydedilsin.' },
       { art: 'import', title: 'Geçmişini getir', body: 'Başka bir uygulamadan mı geliyorsun? CSV ya da Excel dosyası içe aktar. Dosya telefonunda okunur, hiçbir yere yüklenmez.' },
       { art: 'all-set', title: 'Çevrimdışı çalışır', body: 'Trende çekmiyor mu? Kayıtlar cihazda saklanır, bağlantı gelince eşitlenir.' },
       { art: 'slide-journey', title: 'Birçok dil', body: 'Kendi dilinde: aralarında Türkçe, İngilizce, İspanyolca, Fransızca, Rusça ve Arapça var; açık ve koyu temayla.' },
@@ -535,7 +695,7 @@ const tr: Strings = {
       { title: 'Dijital göçebeler', body: 'Bir iki ayda bir yeni ülke ve sonunda tek, net bir rakam.' },
       { title: 'Yurt dışında yaşayanlar', body: 'Bir para biriminde maaş, başka birinde hayat ve memlekette aile.' },
       { title: 'Uzun süre gezenler', body: 'Aylarca yolda, uzatılacak bir bütçe ve hatırlamaya değer bir rota.' },
-      { title: 'İki ülkeli hayatlar', body: 'Yılın yarısı burada, yarısı orada — iki cüzdan, tek toplam.' },
+      { title: 'İki ülkeli hayatlar', body: 'Yılın yarısı burada, yarısı orada. İki cüzdan, tek toplam.' },
       { title: 'Geo-arbitraj ve FIRE', body: 'Taşınmadan önce kendi yaşam tarzının nerede daha ucuza geldiğini öğren.' },
       { title: 'Çiftler ve yol arkadaşları', body: 'Gezi için tek ortak cüzdan, geri kalanı için kendi cüzdanların.' },
     ],
@@ -547,20 +707,24 @@ const tr: Strings = {
     items: [
       { title: 'Banka bağlantısı yok', body: 'Nomad Budget banka şifreni ya da kart bilgini asla istemez. Bankanın mesajlarından yakalanan ödemeler telefonunda işlenir ve senin onayını bekler.' },
       { title: 'Verin satılmaz', body: 'Reklam yok, veri simsarı yok, üçüncü taraf analiz yok. Kullanım kendi sunucumuzda ölçülür; tutarların ve notların asla bu ölçüme girmez.' },
-      { title: 'Konum kaba kalır', body: 'Doğru cüzdanı seçmek için yalnızca ülke okunur. Konumun saklanmaz, arka planda okunmaz.' },
+      { title: 'Telefonunda kalır', body: 'Doğru cüzdanı seçmek için yalnızca ülke okunur; konumun saklanmaz, arka planda okunmaz. Seyahat filmleri telefonunda yapılır, fotoğrafların oradan çıkmaz.' },
       { title: 'Silmek senin elinde', body: 'Hesap açmadan dene; hesabını ve tüm verini istediğin an uygulama içinden sil.' },
     ],
   },
   plans: {
+    period: { label: 'Ödeme dönemi', month: 'Aylık', year: 'Yıllık', save: `%${P.tr.save} tasarruf` },
     title: 'Kullanması ücretsiz. Daha fazlası için Pro.',
     body: 'Kayıt tutmak asla sınırlanmaz. Pro, kayıtlarının üstüne içgörü ekler.',
     free: {
       name: 'Ücretsiz',
       tagline: 'Ülkeler arası harcama takibi için gereken her şey',
+      price: ['₺0', 'her zaman'],
+      sub: 'Hesap açmadan dene',
       items: [
         'Sınırsız kayıt, cüzdan ve para birimi',
         'Ana para biriminde toplam',
         'Uydu görünümlü küre, rota, geçişler ve pasaport',
+        'Seyahatlerinin ve yılının paylaşılabilir filmi',
         'Dünya genelinde resmî ülke fiyat seviyeleri',
         'Ülkelerinin, sana maliyetine göre sıralaması',
         'Uyarılı aylık toplam bütçe',
@@ -571,16 +735,19 @@ const tr: Strings = {
     pro: {
       name: 'Pro',
       tagline: 'Kendi harcamandan çıkan içgörü',
+      month: [P.tr.month, '/ ay', 'Her ay ödenir'],
+      year: [P.tr.year, '/ yıl', 'Ücretsiz denemeyle başlar'],
       items: [
         'Kendi harcamanla ülke karşılaştırması',
         'Bir ülkede bir ayın sana kaça mal olacağı',
         'Uyarılı kategori ve ülke bütçeleri',
         'Tüm işlemleri CSV olarak dışa aktarma',
         'Küre temaları: kâğıt harita, minyatür dünya ve Piri Reis’ten esinlenen portolan',
+        'Pro temalarda, istersen logosuz filmler',
         'Sınırsız hedef, tekrarlayan işlem ve paylaşılan cüzdan',
       ],
     },
-    note: 'Pro, isteğe bağlı aylık ya da yıllık bir uygulama içi aboneliktir; yıllık plan ücretsiz denemeyle başlar. Sona ererse kaydettiğin hiçbir şey kaybolmaz.',
+    note: 'Pro, isteğe bağlı aylık ya da yıllık bir uygulama içi aboneliktir; yıllık plan ücretsiz denemeyle başlar. Sona ererse kaydettiğin hiçbir şey kaybolmaz. Fiyatlar App Store Türkiye fiyatlarıdır; başka bir ülkede mağaza kendi fiyatını gösterir.',
   },
   faq: {
     eyebrow: 'SSS',
@@ -625,6 +792,10 @@ const tr: Strings = {
         a: 'Pro ile küreye gelen yeni görünümler: simge çıkartmalı bir kâğıt harita, minik ağaç ve yapılarla bir minyatür dünya ve Piri Reis’in 1513 haritasından esinlenen bir portolan. Rotan, ülkelerin ve maliyetlerin her temada aynı kalır. Gerçekçi uydu küresi ücretsizdir; Pro biterse küre ona döner, kaydettiğin hiçbir şey kaybolmaz.',
       },
       {
+        q: 'Seyahatimi video olarak paylaşabilir miyim?',
+        a: 'Evet. Bir seyahat ya da bütün bir yıl seç, Nomad Budget onun kısa, dikey bir filmini yapar: küre rotanı uçarak çizer, kendi fotoğrafların polaroid olarak düşer, her ülke kaç gün kaldığını ve kaça mal olduğunu gösterir; müziğiyle birlikte. Galeriye kaydet ya da Reels, TikTok veya Shorts’ta paylaş. Film telefonunda yapılır, fotoğrafların oradan çıkmaz. Film yapmak ve paylaşmak ücretsizdir; Pro ile Pro küre temalarında da film yapabilir ve logoyu kaldırabilirsin.',
+      },
+      {
         q: 'Ülke karşılaştırması nasıl çalışıyor?',
         a: 'Kategori kategori gerçekte ne harcadığını alır ve Dünya Bankası (ICP 2021) ile Eurostat’ın resmî fiyat seviyeleriyle başka bir ülkede fiyatlar. İki ülkede de yaşadıysan, her birinde gerçekte ne harcadığını da gösterir. Genel fiyat endeksi ücretsizdir; kendi sepetinle yapılan karşılaştırma Pro’nun parçasıdır.',
       },
@@ -634,7 +805,7 @@ const tr: Strings = {
       },
       {
         q: 'Ücretsiz mi?',
-        a: 'Evet. Harcama kaydı, cüzdanlar, para birimleri, küre, aylık bütçe ve çevrimdışı kullanım ücretsizdir. Ücretsiz planda bir paylaşılan cüzdan, bir hedef ve üç tekrarlayan ödeme vardır. Pro; kendi harcamandan çıkan içgörüleri, kategori ve ülke bütçelerini, küre temalarını ekleyen ve bu üçündeki sınırı kaldıran, isteğe bağlı bir uygulama içi aboneliktir.',
+        a: `Evet. Harcama kaydı, cüzdanlar, para birimleri, küre, seyahat filmleri, aylık bütçe ve çevrimdışı kullanım ücretsizdir. Ücretsiz planda bir paylaşılan cüzdan, bir hedef ve üç tekrarlayan ödeme vardır. Pro; kendi harcamandan çıkan içgörüleri, kategori ve ülke bütçelerini, küre temalarını ekleyen ve bu üçündeki sınırı kaldıran, isteğe bağlı bir uygulama içi aboneliktir. App Store Türkiye’de aylık ${P.tr.month} ya da yıllık ${P.tr.year}; yıllık plan ücretsiz denemeyle başlar.`,
       },
       {
         q: 'Android’de var mı?',
@@ -670,8 +841,8 @@ const tr: Strings = {
   notFound: { title: 'Bu sayfa yanlış yola sapmış.', body: 'Aradığın sayfa burada değil.', home: 'Başa dön' },
   blog: {
     title: 'Yolda para',
-    lede: 'Kur farkı, kart ücretleri, kira ve sınırlar arasında yaşamanın gündelik maliyetleri — Nomad Budget’ı yapan kişinin kaleminden.',
-    metaTitle: 'Blog — Nomad Budget',
+    lede: 'Kur farkı, kart ücretleri, kira ve sınırlar arasında yaşamanın gündelik maliyetleri, Nomad Budget’ı yapan kişinin kaleminden.',
+    metaTitle: 'Blog | Nomad Budget',
     metaDescription:
       'Dijital göçebe olarak yaşamanın kur farkı, kart ücretleri, kira ve gündelik maliyetleri üzerine yazılar; Nomad Budget’ı yapan kişinin kaleminden.',
     empty: 'İlk yazılar yolda.',

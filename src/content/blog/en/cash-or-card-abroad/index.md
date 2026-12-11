@@ -85,7 +85,7 @@ One big withdrawal still wins: 5 + 4 + 5 = 14 units, less than half of the 30 fr
 
 **Cash spending goes in the same wallet.** Card payments leave a trail. The tomatoes paid in cash at the market don't. If I didn't put everything I pay in cash into that country's wallet in Nomad Budget, part of what a country really costs would never show.
 
-That "cash only" moment still comes now and then. Now there's enough cash in my pocket for it — but not enough to end up in a drawer when I leave.
+That "cash only" moment still comes now and then. Now there's enough cash in my pocket for it, but not enough to end up in a drawer when I leave.
 
 I wish you the right country's money in your pocket, every time.
 

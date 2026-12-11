@@ -51,7 +51,7 @@ If you want to see what a country cost you, you have to split spending by countr
 
 Euros, lari, złoty, lira. You want to see it all in one currency. But you also need to see each one in its own. Two totals, two truths.
 
-A head can't carry all three questions at once. An app can — but only if it was built for them.
+A head can't carry all three questions at once. An app can, but only if it was built for them.
 
 And there was one more thing: it shouldn't be only numbers. Some feeling had to come into it too.
 

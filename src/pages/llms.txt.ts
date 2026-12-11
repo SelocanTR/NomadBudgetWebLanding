@@ -1,4 +1,4 @@
-import { SITE, STRINGS, appStoreUrl, playStoreUrl, blogPath, type Lang } from '../i18n';
+import { PRO_PRICES, SITE, STRINGS, appStoreUrl, playStoreUrl, blogPath, type Lang } from '../i18n';
 import { allPosts, holdOf, postsIn, urlOf } from '../blog';
 import { ALTERNATIVES_PATH, alternativePath, publishedAlternatives } from '../data/alternatives';
 import { guidePath, publishedGuides } from '../data/guides';
@@ -12,14 +12,15 @@ const BASE = `# Nomad Budget
 It is for people whose money lives in more than one country. Every entry is stored at the exchange rate of the day it was paid, and everything adds up in the main currency the user chooses; the globe shows where the user has been and what each country cost.
 
 - Platforms: iPhone (App Store: https://apps.apple.com/app/id6803787746) and Android (Google Play: https://play.google.com/store/apps/details?id=com.nomadbudget.mobile), one account on both.
-- Price: free; Pro is an optional in-app subscription (country comparison built from the user's own spending, cost-of-a-month estimates, unlimited goals / recurring transactions / shared wallets, category and country budgets, CSV export, globe themes: paper, miniature and a Piri Reis-style portolan).
+- Price: free; Pro is an optional in-app subscription (country comparison built from the user's own spending, cost-of-a-month estimates, unlimited goals / recurring transactions / shared wallets, category and country budgets, CSV export, globe themes: paper, miniature and a Piri Reis-style portolan, also in trip films). On the US App Store Pro is ${PRO_PRICES.en.month} a month or ${PRO_PRICES.en.year} a year, the yearly plan with a free trial; other storefronts show local prices.
 - No bank connection; data is not sold; location is read only at country level and never stored.
 - Autopilot: payment capture (on Android the app reads the payment notifications of the bank and wallet apps and the bank text messages the user switches on; on iPhone a Shortcuts automation hands each Apple Pay payment or bank text message to it; either way each becomes a draft, nothing is saved until the user confirms it, and the message stays on the phone), country detection and reminders.
 - A monthly budget is free, with alerts at 80% and when it is exceeded.
+- Trip film (free): a short vertical video of a trip or a whole year, made on the phone. The globe flies the route, the user's own photos drop in as polaroids, each country shows its days and cost, with music; saved or shared to Reels, TikTok or Shorts. Photos never leave the phone. Pro adds the Pro globe themes and removing the logo.
 - Works offline; imports CSV / Excel history from other apps; shared wallets with edit or view-only access.
 - Country comparison uses World Bank ICP 2021 and Eurostat price levels applied to the user's own spending by category.
 - Languages: many, including English, Turkish, Spanish, French, Russian and Arabic.
-- Made by Rubeeks — nomadbudget@rubeeks.co
+- Made by Rubeeks: nomadbudget@rubeeks.co
 
 ## Not to be confused with
 

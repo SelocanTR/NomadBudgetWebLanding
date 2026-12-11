@@ -54,7 +54,7 @@ If the currency you earn in falls against the one you spend in, you get poorer w
 
 Earning in two currencies is, in a way, luck. When one falls, the other doesn't necessarily follow. Part of the risk splits itself.
 
-But split isn't gone. When the lira side falls, my budget still shrinks. Just not all of it — about half.
+But split isn't gone. When the lira side falls, my budget still shrinks. Just not all of it: about half.
 
 ## A year in numbers
 
@@ -81,7 +81,7 @@ The real fall in 2021 was more than twice the 20% in this example.
 
 In some of those early months when I thought "a bit much this month," I hadn't done anything. The rate had. I still can't control it. But at least now I can tell the difference.
 
-I wish you exchange rates that move your way — and, when they don't, the eye to notice.
+I wish you exchange rates that move your way and, when they don't, the eye to notice.
 
 ## Sources
 

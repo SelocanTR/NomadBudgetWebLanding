@@ -1,6 +1,6 @@
 ---
 title: "Your First Week in a New Country: SIM, Transport, First Cash, and That Odd Shyness"
-description: "The first week in a new country costs more than a normal one. SIM, the ride from the airport, first cash and a bare kitchen — and why you shouldn't judge a country by week one."
+description: "The first week in a new country costs more than a normal one. SIM, the ride from the airport, first cash and a bare kitchen, and why you shouldn't judge a country by week one."
 translationKey: first-week
 pubDate: 2026-10-02
 topic: travel
@@ -29,7 +29,7 @@ The first week costs more than a normal one.
 
 One of the few things I always research before I go: how do I get from the airport or the station to where I'm staying?
 
-Tired, with luggage, before you've got used to the currency — that's when you make your most expensive decisions. Knowing the way in advance saves money, and it takes the edge off those first hours.
+Tired, with luggage, before you've got used to the currency: that's when you make your most expensive decisions. Knowing the way in advance saves money, and it takes the edge off those first hours.
 
 ### A phone line
 

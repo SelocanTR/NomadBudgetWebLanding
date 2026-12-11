@@ -1,5 +1,6 @@
-// Banners for outside the site: the X (Twitter) header (1500×500) and the Google Play
-// feature graphic (1024×500, EN and TR). The hero globe — route, flags and the open chip —
+// Banners for outside the site: the X (Twitter) header (1500×500), the LinkedIn profile
+// banner (1584×396) and company page cover (1128×191, made at 2× = 2256×382) and the Google
+// Play feature graphic (1024×500, EN and TR). The hero globe — route, flags and the open chip —
 // on the right, the hero's own headline on the left, over the hero's starry space.
 //
 // The globe is shot small and dense so the route, flags and chip read large against it
@@ -7,10 +8,12 @@
 //
 //   LIFT=FR:30 PAD=0.2 DSF=4 BASE=http://localhost:4321 node scripts/globe-still.mjs brand/_globe.png - 560 en
 //   LIFT=FR:30 PAD=0.2 DSF=4 BASE=http://localhost:4321 node scripts/globe-still.mjs brand/_globe-tr.png - 560 tr
-//   node scripts/build-banners.mjs
+//   node scripts/build-banners.mjs            (all)   ONLY=li node scripts/build-banners.mjs
 //
 // Text is set in Segoe UI, as in build-og.mjs. On X the profile picture covers the lower
-// left corner, so the words sit high; on Play nothing important goes near the edges.
+// left corner, so the words sit high; on Play nothing important goes near the edges. On
+// LinkedIn the profile photo (profile) or the page logo (company) covers the lower left, so
+// the words start to the right of it.
 
 import sharp from 'sharp';
 
@@ -21,6 +24,11 @@ const COPY = {
   x: {
     title: [['The expense tracker', WHITE], ['for life across borders.', LIME]],
     sub: ['For digital nomads, expats and long-term travellers'],
+  },
+  // LinkedIn: no eyebrow line, so the headline ends above the photo / logo.
+  li: {
+    title: [['The expense tracker', WHITE], ['for life across borders.', LIME]],
+    sub: [],
   },
   'play-en': {
     title: [['The expense tracker', WHITE], ['for life across', LIME], ['borders.', LIME]],
@@ -78,7 +86,9 @@ async function globe(file, box, W, H) {
   return { input: await sharp(buf).extract({ left, top, width, height }).png().toBuffer(), left: Math.max(0, x), top: Math.max(0, y) };
 }
 
+const ONLY = process.env.ONLY;
 async function banner({ out, W, H, copy, file, box, tx, ty, textW, maxSize }) {
+  if (ONLY && !out.includes(ONLY)) return;
   const t = COPY[copy];
   const widest = Math.max(...(await Promise.all(t.title.map(([s]) => width100(s, 800)))));
   const size = Math.min(maxSize, Math.floor((textW / widest) * 100));
@@ -102,6 +112,12 @@ async function banner({ out, W, H, copy, file, box, tx, ty, textW, maxSize }) {
 // X header: the route across the right half, as tall as the banner allows.
 await banner({ out: 'brand/x-header.jpg', W: 1500, H: 500, copy: 'x', file: 'brand/_globe.png',
   box: { x: 760, y: 36, h: 430 }, tx: 90, ty: 78, textW: 600, maxSize: 54 });
+// LinkedIn profile banner: the photo sits over x≈50–350, y≈200+ on desktop.
+await banner({ out: 'brand/linkedin-profile.jpg', W: 1584, H: 396, copy: 'li', file: 'brand/_globe.png',
+  box: { x: 880, y: 14, h: 368 }, tx: 90, ty: 36, textW: 520, maxSize: 48 });
+// LinkedIn company page cover at 2×: the logo sits over x≈0–460, y≈230+ (2× pixels).
+await banner({ out: 'brand/linkedin-company.jpg', W: 2256, H: 382, copy: 'li', file: 'brand/_globe.png',
+  box: { x: 1380, y: 18, h: 346 }, tx: 120, ty: 30, textW: 900, maxSize: 62 });
 // Play feature graphic, EN and TR.
 for (const lang of ['en', 'tr']) {
   await banner({ out: `brand/play-feature-${lang}.jpg`, W: 1024, H: 500, copy: `play-${lang}`,

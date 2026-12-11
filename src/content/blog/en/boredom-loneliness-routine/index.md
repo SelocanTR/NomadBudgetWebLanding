@@ -1,6 +1,6 @@
 ---
 title: "Boredom, Loneliness, Routine: The Quiet Struggles of Nomad Life"
-description: "The most common struggle for remote workers is having no reason to leave the house. On loneliness, routine and getting bored — and a round calculation showing that motivation has a budget too."
+description: "The most common struggle for remote workers is having no reason to leave the house. On loneliness, routine and getting bored, and a round calculation showing that motivation has a budget too."
 translationKey: boredom-routine
 pubDate: 2027-01-21
 topic: travel
@@ -27,7 +27,7 @@ From the outside, nomad life looks like the opposite of boredom. New countries, 
 
 In Buffer's 2023 survey of 3,000 remote workers, the most common struggle wasn't loneliness. 33% said "I stay home too often because I don't have a reason to leave," and 21% picked it as their biggest struggle.
 
-I know this one well. Working from home all the time kills my motivation — I need change. No office means no reason to go out. You have to create that reason yourself.
+I know this one well. Working from home all the time kills my motivation. I need change. No office means no reason to go out. You have to create that reason yourself.
 
 ### Loneliness
 

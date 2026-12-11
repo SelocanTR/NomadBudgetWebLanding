@@ -33,7 +33,7 @@ const ld = alternativeLd({ title: alt.title, description: alt.description, url: 
 
 <Base
   lang="en"
-  title={`${alt.title} — Nomad Budget`}
+  title={`${alt.title} | Nomad Budget`}
   description={alt.description}
   path={path}
   alternates={{ en: path }}
@@ -99,7 +99,7 @@ const ld = alternativeLd({ title: alt.title, description: alt.description, url: 
             {ROWS.map(([key, label]) => (
               <tr>
                 <th scope="row">{label}</th>
-                <td data-app={alt.name}>{alt.row[key] ?? '—'}</td>
+                <td data-app={alt.name}>{alt.row[key] ?? '-'}</td>
                 <td data-app="Nomad Budget">{OURS[key]}</td>
               </tr>
             ))}

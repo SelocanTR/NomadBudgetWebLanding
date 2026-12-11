@@ -203,11 +203,18 @@ Kaynak: Medium, 2021 (tam okunanlar: *You Don't Need Bitcoin to Become Rich…* 
   but an illusion."*
 - **Kapanış:** kendi tercihi (*"That's why I prefer…"*) + *"I wish you…"* dileği.
 - **Alıntı:** Medium'da yazı başına 3–4 tane vardı; blogda **en fazla 1–2**, blockquote
-  içinde, "— Ad" atfıyla. **Her alıntının gerçekten o kişiye ait olduğu birincil kaynaktan
+  içinde, ayrı paragrafta "Ad, *Eser* (yıl)" atfıyla (çizgisiz). **Her alıntının gerçekten o kişiye ait olduğu birincil kaynaktan
   doğrulanır**; internette dolaşan alıntıların çoğu yanlış atıflı.
 - İngilizcedeki Türkçe kaymalar (*"I wish you to…"*, *"precisely"* tekrarları) **taklit
   edilmez**; ses korunur, dil düzgün olur.
 - Medium'un tık tuzağı başlıkları (*"Save Up $1,268,260…"*) kullanılmaz.
+
+## Uzun çizgi (—) yok
+
+**2026-12-01 yazar kararı:** uzun çizgi (—) sitenin hiçbir cümlesinde kullanılmaz; TR, EN,
+başlık, açıklama, alıntı atfı, kaynak listesi dahil. Yerine virgül, nokta, iki nokta, parantez
+ya da "ve/and". Sayfa başlıklarında ayraç ` | ` (`Başlık | Nomad Budget`). Bu rehberdeki eski
+örnek alıntılarda geçen çizgiler yazarın 2021 metinlerinden; yeni metne taşınmaz.
 
 ## 5. İki dil
 
@@ -304,7 +311,7 @@ src/content/blog/<lang>/<slug>/cover.webp   (yazının görselleri aynı klasör
 
 ```yaml
 ---
-title: "Başlık — 60–70 karakter civarı, anahtar kelime başta"
+title: "Başlık: 60–70 karakter civarı, anahtar kelime başta"
 description: "Arama sonucunda görünen özet, en fazla ~160 karakter (şema sınırı 200)"
 translationKey: fx-fees-dcc        # iki dilde aynı
 pubDate: 2026-10-01
@@ -323,7 +330,7 @@ draft: true                        # yalnız `npm run dev`'de görünür; false 
   ```md
   > "Beware of little expenses; a small leak will sink a great ship."
   >
-  > — Benjamin Franklin, *The Way to Wealth* (1758)
+  > Benjamin Franklin, *The Way to Wealth* (1758)
   ```
 
 - **Taslak notu** (yazara açık soru): köşeli parantez değil, bu HTML etiketi. Sayfada ait

@@ -1,0 +1,305 @@
+/* --- cost of living (CostSection.astro) ------------------------------------------------
+   The sentence with the visitor's country and budget in it, a rail of polaroids (the
+   strip's paper and tilt, but each one a button), and a panel drawn after the app's
+   compare screen: From/To cards, the monthly total with its delta pill, group rows with
+   five-step strength bars. Pills: green cheaper, red dearer, as the app's DeltaBadge. */
+
+.cost { --pos: #17A05D; --neg: #E5484D; --amber: #E0A23A; }
+.cost .section-head { margin-bottom: 28px; }
+
+/* The sentence: plain words, the two controls as chips inside it. */
+/* One line, always: the script shrinks the type until it fits (and, on the narrowest
+   screens, lets the home chip drop its name for its flag). Everything inside is sized in
+   em so it shrinks with the words. */
+.cost-sentence {
+  display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: .4em;
+  margin: 0 auto; max-width: 100%; white-space: nowrap;
+  color: var(--ink); font-size: clamp(20px, 2.4vw, 28px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25;
+}
+.cost-sentence > span:empty { display: none; }
+.cost-sentence.is-compact [data-home-name], .cost-sentence.is-compact .cost-caret { display: none; }
+.cost-sentence.is-compact { gap: .3em; }
+.cost-sentence.is-compact .cost-chip { padding: 0 .45em; }
+/* However small the words get, a finger still needs room to land on the two controls. */
+@media (pointer: coarse) { .cost-chip { min-height: max(1.85em, 40px); } }
+.cost-chip {
+  position: relative; display: inline-flex; align-items: center; gap: .35em; flex: none;
+  min-height: 1.85em; padding: 0 .55em; border-radius: .55em;
+  /* The parts of the sentence that can be changed wear the brand green, so they read as
+     controls against the plain words around them. */
+  --chip-ink: #1E8A5C;
+  background: color-mix(in srgb, var(--lime) 16%, var(--surface)); color: var(--chip-ink);
+  box-shadow: var(--glass-shadow), inset 0 0 0 1.5px color-mix(in srgb, var(--lime-deep) 55%, transparent);
+  transition: box-shadow .2s ease, background-color .2s ease;
+}
+@media (prefers-color-scheme: dark) { .cost-chip { --chip-ink: var(--lime); } }
+.cost-chip:hover, .cost-chip:focus-within {
+  background: color-mix(in srgb, var(--lime) 24%, var(--surface));
+  box-shadow: var(--glass-shadow), inset 0 0 0 2px var(--lime-deep);
+}
+.cost-chip .cost-caret, .cost-chip .cost-cur { color: inherit; opacity: .75; }
+.cost-home { cursor: pointer; border: 0; font: inherit; letter-spacing: inherit; }
+/* In the panel the native select lies over its end, invisible: the platform's own picker,
+   keyboard and screen reader behaviour, with the panel's look. */
+.cp-end select {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+  font-size: 16px; /* no zoom on iOS */
+}
+.cost-flag { width: .85em; height: .57em; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(14, 23, 38, .12); }
+.cost-caret { width: 14px; height: 14px; color: var(--muted); flex: none; }
+.cost-sentence .cost-caret { width: .5em; height: .5em; }
+/* iOS zooms into any field under 16px when it takes focus. */
+@media (pointer: coarse) { .cost-amount-chip input { font-size: max(16px, 1em); } }
+.cost-amount-chip input {
+  width: auto; min-width: 4ch; max-width: 9ch; padding: 0; border: 0; outline: 0; background: none;
+  color: inherit; font: inherit; text-align: right; field-sizing: content;
+}
+.cost-amount-chip:focus-within { outline: 3px solid var(--lime); outline-offset: 3px; }
+.cost-cur { color: var(--muted); }
+/* The symbol and its caret: the button that drops the currency list. */
+.cost-amount-chip .cost-cur {
+  display: inline-flex; align-items: center; gap: .12em; padding: 0; border: 0; background: none;
+  font: inherit; letter-spacing: inherit; cursor: pointer;
+}
+
+.cost-sorts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+/* The quick amounts drop down under the amount chip while it has focus. */
+.cost-amount { position: relative; display: inline-flex; }
+.cost-presets {
+  position: absolute; top: calc(100% + 10px); left: 50%; z-index: 5;
+  display: flex; flex-direction: column; gap: 4px; min-width: 100%; padding: 6px;
+  border-radius: 16px; background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border), 0 18px 40px -12px rgba(4, 8, 18, .35);
+  opacity: 0; visibility: hidden; transform: translate(-50%, -6px);
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+}
+.cost-amount.is-open .cost-presets {
+  opacity: 1; visibility: visible; transform: translate(-50%, 0);
+  transition: opacity .18s ease, transform .18s ease, visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) { .cost-presets, .cost-amount.is-open .cost-presets { transition: none; } }
+/* The country and currency lists: the quick amounts' look, dropped by a press. Gone, not
+   merely hidden, while shut, so a wide list never counts toward the sentence's width. */
+.cost-pick { position: relative; display: inline-flex; flex: none; }
+.cost-menu {
+  position: absolute; top: calc(100% + 10px); left: 50%; z-index: 6; transform: translateX(calc(-50% + var(--shift, 0px)));
+  display: none; flex-direction: column; gap: 4px; min-width: 100%; padding: 6px;
+  border-radius: 16px; background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border), 0 18px 40px -12px rgba(4, 8, 18, .35);
+  font-size: 16px; font-weight: 600; letter-spacing: 0; white-space: nowrap;
+}
+.cost-menu.is-open { display: flex; animation: cost-menu-in .18s ease; }
+@keyframes cost-menu-in { from { opacity: 0; transform: translate(calc(-50% + var(--shift, 0px)), -6px); } }
+@media (prefers-reduced-motion: reduce) { .cost-menu.is-open { animation: none; } }
+.cost-menu-long { width: min(280px, 86vw); }
+.cost-menu-list { display: flex; flex-direction: column; gap: 2px; max-height: min(320px, 46vh); overflow-y: auto; overscroll-behavior: contain; }
+.cost-search {
+  min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; outline: 0;
+  background: var(--surface-muted); color: var(--ink); font: inherit; font-weight: 500;
+}
+.cost-search:focus-visible { box-shadow: inset 0 0 0 2px var(--lime-deep); }
+.cost-option { display: flex; align-items: center; gap: 10px; flex: none; }
+.cost-option[hidden] { display: none; }
+.cost-option .cost-flag { width: 20px; height: 14px; flex: none; }
+.cost-empty { padding: 12px 14px; color: var(--muted); font-weight: 500; white-space: normal; }
+.cost-empty[hidden] { display: none; }
+:is(.cost-presets, .cost-menu) .cost-preset {
+  min-height: 44px; border-radius: 12px; background: none; color: var(--ink);
+  font-size: 16px; text-align: left; white-space: nowrap;
+}
+:is(.cost-presets, .cost-menu) .cost-preset:hover { background: var(--surface-muted); }
+:is(.cost-presets, .cost-menu) .cost-preset[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.cost-preset, .cost-sorts button {
+  min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--surface-muted); color: var(--ink-soft); font: inherit; font-size: 14px; font-weight: 600;
+  transition: background-color .2s ease, color .2s ease;
+}
+.cost-preset[aria-pressed="true"], .cost-sorts button[aria-checked="true"] { background: var(--ink); color: var(--bg); }
+.cost-sorts { margin-top: clamp(36px, 5vw, 56px); }
+
+/* --- the rail: four polaroids a row on a computer, a swipe on a phone. ------------------ */
+.cost-rail {
+  list-style: none; margin: 28px 0 0; padding: 12px 4px 24px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px);
+}
+.cost-rail li { transform: rotate(var(--tilt, 0deg)); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.cost-rail li:hover, .cost-rail li:focus-within { transform: rotate(0deg) translateY(-6px); }
+@media (prefers-reduced-motion: reduce) {
+  .cost-rail li, .cost-rail li:hover, .cost-rail li:focus-within { transform: none; transition: none; }
+}
+.cost-card {
+  display: block; width: 100%; padding: 9px 9px 0; border: 0; border-radius: 3px; cursor: pointer; text-align: left;
+  background: #FBFAF6; color: #2A3342; font: inherit;
+  box-shadow: 0 1px 2px rgba(4, 8, 18, .18), 0 14px 26px -12px rgba(4, 8, 18, .5);
+  transition: box-shadow .3s ease;
+}
+.cost-card:hover { box-shadow: 0 1px 2px rgba(4, 8, 18, .18), 0 24px 36px -14px rgba(4, 8, 18, .55); }
+.cost-photo { display: block; overflow: hidden; border-radius: 1px; background: #E6E2D8; }
+.cost-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+/* Two lines: the country with how sure its numbers are, then the month with its gap. */
+.cost-cap { display: grid; gap: 8px; padding: 11px 3px 12px; }
+.cost-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.cost-place { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.2; }
+.cost-place .cost-flag { width: 20px; height: 14px; border-radius: 2px; flex: none; }
+.cost-place span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cost-value { display: flex; align-items: baseline; gap: 3px; color: #0E1726; }
+.cost-value b { font-size: clamp(19px, 1.9vw, 24px); font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.cost-value small { color: #8A93A3; font-size: 13px; font-weight: 600; }
+/* A long amount (rupiah, say) pushes the badge under it rather than out of the card. */
+.cost-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
+.cost-meta .cost-badge { margin-left: auto; }
+
+/* The app's DeltaBadge: a pill, green for cheaper, red for dearer; the middle band (inside
+   the noise, costScale.ts) a quiet grey. */
+.cost-badge {
+  display: inline-flex; align-items: center; min-height: 24px; padding: 0 9px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap;
+  background: #E9EDF2; color: #3A4658;
+}
+.cost-badge[data-tone="cheap"] { background: var(--pos); color: #fff; }
+.cost-badge[data-tone="dear"] { background: var(--neg); color: #fff; }
+
+/* Five segments filling from the right; the filled ones taller, green from four up and
+   amber below — the app's StrengthBar, so the level survives without the hue. */
+.cost-strength { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; flex: none; }
+.cost-strength i { width: 4px; height: 7px; border-radius: 1px; background: #D5DAE1; }
+.cost-strength[data-level="1"] i:nth-last-child(-n+1),
+.cost-strength[data-level="2"] i:nth-last-child(-n+2),
+.cost-strength[data-level="3"] i:nth-last-child(-n+3),
+.cost-strength[data-level="4"] i:nth-last-child(-n+4),
+.cost-strength[data-level="5"] i:nth-last-child(-n+5) { height: 12px; background: var(--amber); }
+.cost-strength[data-level="4"] i:nth-last-child(-n+4),
+.cost-strength[data-level="5"] i:nth-last-child(-n+5) { background: var(--pos); }
+
+
+@media (max-width: 900px) {
+  .cost-rail {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none;
+  }
+  .cost-rail::-webkit-scrollbar { display: none; }
+  .cost-rail li { flex: none; width: min(64vw, 240px); scroll-snap-align: start; }
+}
+
+/* --- the panel ----------------------------------------------------------------------- */
+html:has(.cost-panel[open]) { overflow: hidden; }
+.cost-panel {
+  width: min(600px, calc(100vw - 32px)); max-height: min(92svh, 920px);
+  margin: auto; padding: 0; border: 0; border-radius: 28px; overflow: auto; overscroll-behavior: contain;
+  background: var(--bg); color: var(--ink-soft);
+  box-shadow: 0 30px 80px -20px rgba(4, 8, 18, .5);
+}
+.cost-panel::backdrop { background: rgba(4, 8, 18, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.cost-panel[open] { animation: cp-in .35s cubic-bezier(.2, .8, .2, 1); }
+@keyframes cp-in { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .cost-panel[open] { animation: none; } }
+
+/* The two countries' covers meeting on a slant. */
+.cp-hero { position: relative; aspect-ratio: 16 / 7; overflow: hidden; background: #1D2736; }
+.cp-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cp-hero img + img { clip-path: polygon(56% 0, 100% 0, 100% 100%, 44% 100%); }
+.cp-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, var(--bg)); }
+.cp-close {
+  position: absolute; top: 14px; right: 14px; z-index: 2; display: grid; place-items: center;
+  width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(4, 8, 18, .55); color: #fff; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.cp-close svg { width: 16px; height: 16px; }
+.cp-body { position: relative; margin-top: -64px; padding: 0 clamp(16px, 4vw, 28px) clamp(20px, 4vw, 28px); display: grid; gap: 16px; }
+
+.cp-pick { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0; }
+.cp-end {
+  position: relative; display: grid; justify-items: center; gap: 6px; padding: 14px 10px 16px;
+  border-radius: 24px; background: var(--surface); box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--border);
+  cursor: pointer; text-align: center;
+}
+.cp-end:focus-within { outline: 3px solid var(--lime); outline-offset: 2px; }
+.cp-end-label { color: var(--muted); font-size: 13px; font-weight: 600; }
+.cp-flag { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(14, 23, 38, .12); }
+.cp-end-name { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; color: var(--ink); font-weight: 700; font-size: 16px; }
+.cp-end-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-swap {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; margin-inline: -10px;
+  border: 0; border-radius: 50%; cursor: pointer; background: var(--surface-muted); color: var(--ink);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+.cp-swap svg { width: 20px; height: 20px; }
+.cp-swap:disabled { opacity: .4; cursor: not-allowed; }
+
+.cp-total { padding: 18px 20px; border-radius: 24px; background: var(--surface); box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--border); text-align: center; }
+.cp-total-label { color: var(--ink); font-weight: 700; }
+.cp-total-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin-top: 8px; }
+.cp-total-row b { color: var(--ink); font-size: clamp(20px, 5vw, 30px); font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.cp-total-row b:first-child { text-align: left; }
+.cp-total-row b:last-child { text-align: right; }
+.cp-total-row .cost-badge { min-height: 30px; padding: 0 12px; font-size: 15px; }
+.cp-basis { margin-top: 8px; color: var(--muted); font-size: 13.5px; }
+
+.cp-widest { padding: 12px 16px; border-radius: 16px; background: color-mix(in srgb, var(--lime) 14%, transparent); color: var(--ink); font-size: 15px; }
+.cp-widest span { color: var(--muted); }
+
+.cp-groups { padding: 6px 18px 8px; border-radius: 24px; background: var(--surface); box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--border); }
+.cp-groups-head { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0 6px; color: var(--ink); font-weight: 700; font-size: 15px; }
+.cp-legend { color: var(--muted); font-weight: 500; font-size: 12.5px; }
+.cp-groups ul { list-style: none; margin: 0; padding: 0; }
+.cp-groups li {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) 72px auto 28px; align-items: center; gap: 10px;
+  min-height: 52px; border-top: 1px solid var(--glass-divider);
+}
+.cp-groups li:first-child { border-top: 0; }
+.cp-emoji { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-muted); font-size: 15px; }
+.cp-group { color: var(--ink); font-size: 15px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A diverging bar from its middle: left and green for cheaper, right and red for dearer. */
+.cp-bar { position: relative; height: 6px; border-radius: 3px; background: var(--surface-muted); }
+.cp-bar::after { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--border); }
+.cp-bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.cp-bar i[data-side="cheaper"] { right: 50%; background: var(--pos); }
+.cp-bar i[data-side="dearer"] { left: 50%; background: var(--neg); }
+.cp-groups .cost-badge { justify-self: end; }
+
+.cp-source { color: var(--muted); font-size: 12.5px; }
+.cp-share {
+  justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
+  border: 0; border-radius: 12px; cursor: pointer; background: var(--surface-muted); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600;
+}
+.cp-share svg { width: 18px; height: 18px; }
+
+/* The way into the app: its own compare screen, whole and in a phone's proportions, beside
+   a heading, a line, the stores and the Pro note on one scale. */
+.cp-cta {
+  display: grid; grid-template-columns: 124px minmax(0, 1fr); align-items: center; gap: 24px;
+  margin-top: 4px; padding: 22px 24px; border-radius: 24px; background: var(--panel); color: var(--ink-soft);
+}
+.cp-shot {
+  aspect-ratio: 720 / 1558; overflow: hidden; border-radius: 20px; background: #0E1726;
+  box-shadow: 0 0 0 4px #0E1726, 0 0 0 5px rgba(255, 255, 255, .08), 0 16px 30px -12px rgba(4, 8, 18, .6);
+}
+.cp-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cp-cta-copy { display: grid; gap: 8px; }
+.cp-cta h4 { margin: 0; color: var(--ink); font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; }
+.cp-cta p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+.cp-stores { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; margin-top: 8px; }
+.cp-stores .btn { justify-content: center; min-height: 44px; font-size: 15px; }
+.is-ios [data-store="android"], .is-android [data-store="ios"] { display: none; }
+.cp-cta .cp-pro { color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+
+@media (max-width: 640px) {
+  .cost-panel {
+    width: 100vw; max-width: 100vw; max-height: 94svh; margin: auto 0 0; border-radius: 28px 28px 0 0;
+  }
+  .cost-panel[open] { animation-name: cp-up; }
+  @keyframes cp-up { from { transform: translateY(100%); } }
+  .cp-cta { grid-template-columns: 92px minmax(0, 1fr); gap: 18px; padding: 18px; }
+  .cp-shot { border-radius: 15px; box-shadow: 0 0 0 3px #0E1726, 0 0 0 4px rgba(255, 255, 255, .08), 0 12px 24px -10px rgba(4, 8, 18, .6); }
+  .cp-cta h4 { font-size: 18px; }
+  .cp-cta p { font-size: 14px; }
+  .cp-groups li { grid-template-columns: 28px minmax(0, 1fr) auto 28px; }
+  .cp-bar { display: none; }
+}
+
+/* The compare feature's link down to the section. */
+.feature-try { display: inline-flex; margin-top: 18px; color: var(--lime-deep); font-weight: 700; text-decoration: none; }
+.feature-try:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) { .feature-try { color: var(--lime); } }
+.cost-amount-chip[data-symbol-first] .cost-cur { order: -1; }
+.cost-amount-chip[data-symbol-first] input { text-align: left; }

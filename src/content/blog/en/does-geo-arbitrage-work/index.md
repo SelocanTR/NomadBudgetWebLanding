@@ -54,7 +54,7 @@ The rent you found in your research is usually what a local pays. What you pay i
 
 The first weeks in a new city are all discovery. Eating out, walking the streets, trying a new place every day. That's the joy of travel, and I don't want to give it up.
 
-I also have a café line. Working from home all the time kills my motivation — I need change — so cafés are a kind of office for me. I keep trying new ones, always looking for quiet places with comfortable seats. For someone who works from home, that line is zero. In my budget, it's written every day.
+I also have a café line. Working from home all the time kills my motivation. I need change, so cafés are a kind of office for me. I keep trying new ones, always looking for quiet places with comfortable seats. For someone who works from home, that line is zero. In my budget, it's written every day.
 
 ### Moving itself
 
