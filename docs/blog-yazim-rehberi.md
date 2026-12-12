@@ -35,7 +35,7 @@ sayfa şablonundan gelir, yazıya elle eklenmez.
 | Kartlar | Türk banka kartları + Wise gibi uluslararası platformlar |
 | DCC | Gittiği her ülkede karşılaştı |
 | ATM ücreti | Belgrad'da karşılaştı |
-| Hat | Varışta sorun yaşamamak için mutlaka eSIM; uzun kalışlarda yerel SIM (tarifeler her zaman daha avantajlı) tercih ediyor. Eski yazıdaki "yeni SIM kart yöntemi"ni açıklamadı |
+| Hat | Varışta sorun yaşamamak için mutlaka eSIM; uzun kalışlarda yerel SIM (tarifeler her zaman daha avantajlı) tercih ediyor. Eski yazıdaki "yeni SIM kart yöntemi"ni açıklamadı. Kısa seyahatlerde ve yeni ülkeye varınca, yerel SIM alana kadar mutlaka eSIM; eSIM pazar yeri uygulamalarında fiyat karşılaştırıp uygun olanı alıyor (uygulama adı vermedi). Bazı ülkelerde yerel SIM almak çok kolay, bazıları kalış uzadıkça zorluk çıkarıyor: Kazakistan'da yabancı hat/telefon 1 aydan uzun kullanılırsa hat ve telefon engelleniyor; önlemek için devlet dairesine gidip kimlik numarası başvurusu yapıp numaraya ekletmek gerekiyor, bürokrasi zorlayıcı. Türk hattında roaming'i kullanmamaya çalışıyor, yalnız mecbur kalırsa kullanıyor (fatura şoku anlatmadı) |
 | İlk gün / ilk hafta | İlk iş hep market alışverişi (temel ihtiyaçlar hazırda). Sonra evin çevresini bol bol yürüyerek keşfediyor, bazen haritadan etrafa bakıyor. Merkezi yerleri bulmak için "kalabalığı takip et" stratejisi. Cevapta "yaptığımız" dedi → tekil yaz (eş kuralı). İlk haftayı ortalamadan AYIRMIYOR: "her şey yaşam maliyetinin parçası" |
 | "Sadece nakit" | Özellikle seyahatin ilk zamanlarında sık başına geldi; ödeyemediği bir durum hiç olmadı; bu yüzden her zaman yanında nakit bulundurmaya çalışıyor. Yer/sahne vermedi (pazar tezgâhı vb. yazılmaz). Ülkeden ayrılırken elinde nakit kaldığı da oldu. Nakit yönetimi: çok bozdurmuyor, yalnız acil durumlara yetecek kadar; artan nakitle daha fazla bahşiş bırakıyor ya da son günlerde nakit harcıyor. Gitmeden önce ülkenin nakit mi kart mı ağırlıklı olduğunu araştırıyor |
 | Gelir | USD ve TRY (para birimi söylenebilir, tutar asla) |
@@ -44,6 +44,7 @@ sayfa şablonundan gelir, yazıya elle eklenmez.
 | "Ucuz ülke" | Polonya'ya "ucuz ülke" beklentisiyle gitti; ay sonu "evdekinin yarısı" hiç tutmadı, hiçbir ülkede tutmuyor |
 | Kira | Tiflis'te aylık ev ararken kısa dönem primini gördü. Gittiği dönemde Tiflis'te büyük konut krizi vardı, fiyatlar çılgın gibi yükseliyordu; baktığı daireyi o anda tutmazsa bir daha boş bulmak imkânsız gibiydi (yıl vermedi; cevapta "bizim/baktığımız" → tekil yaz). Kalış kısa da uzun da olsa her zaman pazarlıkla fiyatı biraz indirmeyi deniyor; "bazen işe yarıyor bazen yaramıyor, ama hiç denememekten iyidir". Aylık evleri genelde 28+ geceyle arıyor. Ödemeyi platformda tutuyor (sorun çıkarsa güvence). İstediği daireyi bulamadıysa kısa tutuyor; daireden ve konumdan eminse birkaç aylığına hemen tutuyor. Gürcistan'da ev tutarken depozito istendi ("sonradan geri alsan bile önden ödemek ekstra yük"); emlakçı komisyonunu ev sahibi ödedi. Depozitonun ne zaman/ne kadar döndüğünü söylemedi. Cevapta "alsak" dedi → metinde tekil yaz (eş kuralı). Taşınırken evin durumunu genelde fotoğraflıyor, sonradan sorun yaşamamak için. Ev maliyetini depozito kaybı + komisyon dahil kalış ayına bölerek hesaplıyor ("sonuçta hepsini ben karşılıyorum"). Depozitonun geri gelmeyen kısmını o ülkenin harcaması olarak kaydediyor. Yerel ev / platform kararı (Claude'un önerdiği seçenekleri "uyguluyorum" diye onayladı): 1 ay → platform, 3–6 ay → yerel ev; ülke de etkiler (dil, sözleşme); bazen ilk haftalar platformda, şehri tanıyınca yerel eve geçiş |
 | Ülke seçimi | İlk zamanlarda kira, market, dışarıda yemeği tek tek sıkı kontrol ederdi; artık daha iyi tahmin ediyor |
+| Maliyet tahmini | Nomad Budget'tan önce: dışarıda yemeği Google Haritalar'da restoran menülerine bakarak, kirayı Airbnb gibi platformlardan araştırıyordu. Genelde ortalama bir fikir ediniyordu, sürpriz yaşamıyordu (tutmayan ülke örneği vermedi). Artık buna gerek kalmıyor (uygulamanın ülke karşılaştırması) |
 | Takip geçmişi | Nomad Budget'tan önce: başta hiç takip etmedi → sonra aklında tutmaya çalıştı, olmadı → son olarak harcama uygulamalarını denedi. **Tablo (Excel/Sheets) kullanmadı**; "tablolar çöktü" gibi bir şey yazılmaz. Uygulamaların hemen hepsinde çok eksik vardı, hiçbiri bir göçebenin isteklerini tam karşılamıyordu. |
 | Uygulamanın fikri | "Sadece rakamlar olmamalıydı, biraz da duygular işin içine girmeliydi; böylece Nomad Budget ortaya çıktı." Küre bu duygu tarafı: "görsel bir hafıza yaratmak istedim." |
 | Kafeler | Hep yeni kafeler dener; rahat oturulan, sakin yerleri seçer; Nomad Budget'ta kafe harcamalarını ayrı kategoride takip eder |
@@ -53,8 +54,16 @@ sayfa şablonundan gelir, yazıya elle eklenmez.
 | Yolculuğu karşılaştırmak | Yalnız bilet/bagaj değil, gidilen yerde yaşamak için harcanan her şeyi karşılaştırıyor; ulaşım yaşam maliyetinin bir kalemi |
 | Geride kalan sabit giderler | Çok uzun seyahatlerde az sabit ödeme bırakmaya çalışıyor; kısa seyahatlerde bazen telefon hattını en düşük pakete çeviriyor; dijital üyelikleri tutuyor (her yerde kullanılıyor). Evini kapatmıyor: dönebileceği bir ev onu rahat hissettiriyor, bazı sabit faturaları ödemeye devam ediyor. Türkiye'deki tüm harcamalarını Nomad Budget'ta Türkiye cüzdanında tutuyor (tekrarlayan işlem kullandığını SÖYLEMEDİ) |
 | Kayıt alışkanlığı | Harcamaları her zaman aynı gün kaydediyor; artık alışkanlık |
+| Geriye bakmak | Harcamalarına kesinlikle geriye dönük bakıyor, yıl sonunu da beklemiyor. Harcama trendinde hoşuna gitmeyen bir artış ya da azalış olursa hemen kendini ayarlıyor. Gelecekteki gelir beklentisi değişince geçmişe bakıp nasıl aksiyon alması gerektiğini kolayca tespit edebiliyor (belirli bir kategori/ülke şaşkınlığı vermedi) |
 | Yol masrafının kaydı | Nomad Budget'ta taşınmanın ulaşım masrafını genelde o an bulunduğu ülkenin cüzdanına ekliyor (gideceği ülkeye DEĞİL) |
 | Ulaşım alışkanlığı | Seçenek varsa kendini zorlamıyor: çok geç/çok erken uçuşlardan kaçınıyor (bütçeye bağlı), bazen uçak yerine kara yolunu seçiyor |
+| Krakov | Çok uzun zaman önce birkaç günlüğüne (ilk seyahat); yaklaşık 2024'te ("2 sene önce", 2026-12'de söyledi) 2–3 haftalığına yeniden gitti. İleride birkaç aylığına gitmek istiyor. "Ucuz ülke" Polonya kalışıyla aynı mı söylemedi. 2024 kalışı (cevapta "tuttuk/kullanmadık" → tekil yaz): Booking'den kiralık daire; binada inşaat hâlâ sürüyordu ama yepyeni, çok güzel dekore edilmiş minik bir daire; alışveriş merkezine 5 dk yürüme, merkezin biraz dışında, merkeze yürüyerek 20–30 dk. Evin çevresinde pek kafe/restoran yoktu, yürümeyi sevdiği için merkeze yürüyüp sosyal ortamlara giriyordu. AVM'deki büyük süpermarket her şeyi kolayca buldurdu. Neredeyse hiç toplu taşıma kullanmadı; gerekince mobil uygulamadan taksi. Şaşırtan: yıllar önce bu kadar turistik değildi, çok popülerleşmiş ve kalabalıklaşmış; eski sakin halini sevse de kalabalık pek rahatsız etmedi; ana tren istasyonu AVM'ye bitişik, orası tam kaos. Merkez dışında küçük alternatif merkezler oluşmuş, insanlar Old Town yerine buraları seçiyor. Favori an: ORZO Arancia Zabłocie adlı restoranda yemekten sonra nehre doğru yürüdüğü sokak. Mevsim: yaz sonu; Krakov'da hava çok hızlı serinleyebiliyor, gece-gündüz sıcaklık farkı yüksek |
+| Ayrılmak | Ayrılması en zor şehir Krakov: yaşaması sakin ve keyifli; büyük metropoller kadar insanı zorlamıyor, kasaba havası var ama her türlü imkân mevcut. Son hafta: yiyecek stoklarını bitirecek bir mutfak ve yemek planı yapıyor, yeni alışveriş yapmadan ya da sipariş vermeden yaşıyor. Çok beğendiği bir kafe varsa ona daha sık uğruyor |
+| Faturalar | Şimdiye kadar hiçbir yerde fatura ödemeyle uğraşmadı, hep kiraya dahildi; bu konuda oldukça rahattı. Ne kadar tuttuğu konusunda hiç fikri yok. Fatura dahil olsa bile suyu dengeli kullanıyor, klimayı gereksiz çalıştırmıyor: "kendi evim gibi davranıyorum" |
+| Mevsim | Yüksek sezon finansal olarak zorluyor ama tek sorun bu değil: seçenek azalıyor, rahat edeceği daireyi bulamayabiliyor, ev sahipleri indirime hevesli olmuyor, şehir gereğinden kalabalık. Ters mevsimde gitmek de şehrin tadını çıkarmayı engelleyebiliyor. Bu yüzden genelde geçiş mevsimlerini (omuz sezon) seçiyor. Bir yerin sezonu başka yerin sezon dışı olabiliyor: "tersine seyahat ediyorum diyebilirim". Yanlış mevsimde gittiği belirli bir yer/örnek vermedi (Krakov yaz sonu, bkz. Krakov) |
+| Yedek plan | Kartının çalışmadığı durumlara kesinlikle denk geldi (yer/sebep vermedi). En az 3 farklı kart taşıyor: biri Visa ise öbürü Mastercard, biri yerel kartsa öbürü uluslararası kart. Mutlaka nakit taşıyor ama kullanmamayı tercih ediyor, acil durumda kurtarması yeterli. Hırsızlık/kayıp yaşamadı. Bir gün tren garında çok yorgun, trenini beklerken uyuyakaldı; uyandığında tanımadığı bir kadın sanki beraber oturuyorlarmış gibi yanına yanaşmıştı, hırsızlık için yanaştığı çok belliydi, kibarca uzaklaştırdı; gar Prag'daydı (hangi seyahat olduğunu söylemedi). Kartın çalışmadığı yer her yer olabilir: bir kafede çalışırken öbüründe çalışmayabiliyor, "bunu asla bilemem" (belirli bir an vermedi). "Bu tür yerlerde dikkatli olmak gerekiyor; kart ve parayı her zaman birkaç ayrı yerde tutmakta fayda var" |
+| Dil | Her ülkede hemen "merhaba, nasılsın, hoşça kal, kolay gelsin" gibi kelimelerin yerel karşılığını öğreniyor; yaşadıkça yeni kelimeler ekleyip hayatını kolaylaştırıyor; birçok evrensel kelime zaten her dilde kullanılıyor. Berberde İngilizce olmadan anlaşmak zor olabiliyor, bu yüzden istediği saç şeklini göstermek için eski bir fotoğrafını hep hazır tutuyor. Zorlandığı durumlarda çeviri uygulamalarına başvuruyor |
+| Bahşiş | ABD dışında bahşişin pek sorun olduğunu düşünmüyor (ABD'de bulunduğunu SÖYLEMEDİ, ima edilmez). Bahşiş beklentisine girilmesi irite edici. Hizmetten ya da samimiyetten çok memnun kalırsa içinden geldiği için bolca veriyor; kendinde asla "bahşiş vermek zorundayım" algısı oluşturmuyor. Elde kalan nakitle fazla bahşiş (bkz. "Sadece nakit"). Nakdi yoksa ve gerçekten bahşiş vermek istiyorsa karta eklenip eklenemeyeceğini soruyor; bazı ülkelerde mümkün, bazılarında değil; o zaman güler yüzle "next time" deyip ayrılıyor |
 | Sıkılmaya yer açmak | Her anı doldurmak zorunda hissetmiyor; kulaklıksız, yalnız düşünceleriyle yürüyor; kahvesini içip gün batımını izliyor. "Sadece düşünmek için biraz zaman lazım." |
 | Geçmiş | Adana, işçi bir ailenin çocuğu; tasarımcı; kurumsal iş geçmişi; ailesinin ilk yurt dışı gezgini |
 | Eski temalar | Finansal özgürlük, yatırımda kaybedip öğrenmek, erken emeklilik (FIRE'a mesafeli), sıkılmanın yaratıcılığa faydası, araç sahibi olmamak, sırt çantasından tekerlekli valize geçiş, yeni ülkeye varınca utangaçlık |
@@ -94,7 +103,7 @@ dönüşümlü sıralar.
 | 4 | Maaş bir kurda, hayat başka kurda: kur riski | Planlandı, 15 Eki 2026 (`currency-risk`) |
 | 5 | Coğrafi arbitraj gerçekten işe yarıyor mu | Yayında, 2 Eki 2026 (`geo-arbitrage`) |
 | 6 | Ucuz ülke, pahalı alışkanlık: her şey aynı oranda ucuz değil | Yazılmayacak: #5'in "Her şey aynı oranda ucuz değil" bölümü kapsıyor |
-| 7 | Seri: "Bir ay X'te" (rakamsız, alışkanlık üzerinden) | Bekliyor: hangi ülkeyle başlanacağı yazara sorulacak |
+| 7 | Seri: "Bir ay X'te" (rakamsız, alışkanlık üzerinden) | 2026-12-12: Krakov'la başlıyor (kalış 2–3 hafta, başlık "bir ay" demez) |
 | 8 | Kısa dönem kira primi ve aylık pazarlık | Planlandı, 29 Eki 2026 (`rent-premium`) |
 | 9 | Depozito, komisyon, peşin kira | Planlandı, 12 Kas 2026 (`deposits`) |
 | 10 | Geride bırakılan sabit giderler | Planlandı, 7 Oca 2027 (`fixed-costs`) |
@@ -113,6 +122,16 @@ dönüşümlü sıralar.
 | 23 | Yolda mutfak | Planlandı, 3 Ara 2026 (`kitchen-on-the-road`) |
 | 24 | Yeni yerler, yeni fikirler | Planlandı, 28 Oca 2027 (`new-places-ideas`) |
 | 25 | Yolda bir günüm | Planlandı, 4 Şub 2027 (`day-on-the-road`) |
+| 26 | Gitmeden önce bir ülkenin maliyetini tahmin etmek | Planlandı, 18 Şub 2027 (`cost-estimate`) |
+| 27 | Bir şehirden ayrılmak: son hafta | Planlandı, 25 Şub 2027 (`leaving-a-city`) |
+| 28 | Yolda internet: eSIM, yerel hat, roaming | Planlandı, 4 Mar 2027 (`staying-connected`) |
+| 29 | Dilini bilmediğin bir ülkede yaşamak | Planlandı, 11 Mar 2027 (`language`) |
+| 30 | Bahşiş: zorunluluk değil, teşekkür | Planlandı, 18 Mar 2027 (`tipping`) |
+| 31 | #7 serisinin ilki: "Bir şehirde yaşamak: Krakov" | Planlandı, 25 Mar 2027 (`krakow`) |
+| 32 | Faturalar dahil: kiranın içinde ne saklı | Planlandı, 1 Nis 2027 (`utilities`) |
+| 33 | Tersine seyahat: geçiş mevsimleri | Planlandı, 8 Nis 2027 (`seasons`) |
+| 34 | Yolda yedek plan: üç kart, nakit, ayrı cepler | Planlandı, 15 Nis 2027 (`backup-plan`) |
+| 35 | Harcamalara geriye bakmak | Planlandı, 22 Nis 2027 (`looking-back`) |
 
 ### Yayın planı (2026-10-02)
 
@@ -156,7 +175,10 @@ depolarda zamanlanmış workflow'u durdurur; uzun ara olursa Actions sekmesinden
 | 4 Şub | #25 Yolda bir günüm | yaşam |
 | 11 Şub | #11 Neden Nomad Budget'ı yaptım | kapanış yazısı |
 
-#7 "Bir ay X'te" yazılınca 18 Şubat'tan itibaren boş perşembelere girer.
+**2026-12-12 ekleme:** #26–35 (yazar cevaplarıyla yazıldı, kapaklı, 2026-12-12 onaylandı) 18 Şubat –
+22 Nisan 2027 perşembelerine planlandı; sıra yukarıdaki tablonun sırası. #7 "Bir ay X'te" yerine
+seri "Bir şehirde yaşamak" adıyla #31 Krakov ile başladı.
+İç link kuralı bu sırayla kontrol edildi (#29 → #28, #31 → #27, #33 → #31).
 
 ---
 
@@ -244,7 +266,8 @@ ya da "ve/and". Sayfa başlıklarında ayraç ` | ` (`Başlık | Nomad Budget`).
   (ör. "Nomad Budget'ı yaparken her kaydın ödendiği günün kuruyla saklanmasında ısrar
   etmemin sebebi de buydu."). İndirme kutusunu şablon ekler; yazıda "indir" çağrısı yok.
 - Uygulama hakkında söylenen her şey doğru olmalı; referans: `public/llms.txt` ve
-  `src/i18n.ts` (özellikler, ücretsiz / Pro). Fiyat yazılmaz; Android yok.
+  `src/i18n.ts` (özellikler, ücretsiz / Pro). Fiyat yazılmaz. Uygulama hem App Store'da hem
+Google Play'de (Android de var; eski "Android yok" kuralı geçersiz).
 
 ## 7. Doğruluk ve kaynak kuralları
 
@@ -267,6 +290,29 @@ ya da "ve/and". Sayfa başlıklarında ayraç ` | ` (`Başlık | Nomad Budget`).
   - "Geoarbitrage" terimini Tim Ferriss *The 4-Hour Workweek* (2007) ile popülerleştirdi.
   - *"Beware of little expenses; a small leak will sink a great ship."* — Benjamin
     Franklin, *The Way to Wealth* (1758).
+  - (2026-12-12 doğrulananlar) Dünya Bankası ICP 2021: sonuçlar 30 Mayıs 2024, 176 ekonomi;
+    fiyat seviyesi endeksi = SAGP / piyasa kuru, 100 üstü dünya ortalamasından pahalı.
+  - Eurostat fiyat seviyeleri 2025 verisi (17 Haz 2026): hane tüketiminde Danimarka AB +%40,
+    Bulgaristan −%37; restoran ve otel en pahalı Danimarka, en ucuz Bulgaristan.
+  - UNEP Food Waste Index 2024: 2022'de israfın %60'ı hanelerde; hanede kişi başı 79 kg/yıl.
+  - AB roaming: Tüzük (AB) 2022/612, "evdeki gibi roaming" 2032'ye kadar; adil kullanım sınırı,
+    kalıcı roaming yok (Komisyon roaming SSS). Türkiye dahil değil.
+  - Kazakistan IMEI (gov.kz): IMEI + numara + IIN veri tabanı; sahip IIN'i hat sahibininkiyle
+    eşleşmezse cihaz engellenir. 30 gün sınırı resmî sayfada YOK, yalnız yazarın deneyimi olarak yazıldı.
+  - Eurostat yabancı dil (2022, 25–64 yaş): yaklaşık dörtte üçü en az bir yabancı dil biliyor;
+    bilenlerin %28'i en iyi dilinde yetkin; İngilizce açık ara en yaygın.
+  - Pew Research, *Tipping Culture in America* (9 Kas 2023, 11.945 yetişkin): %72 bahşişin beş
+    yıl öncesine göre daha çok yerde beklendiğini söylüyor; dijital ödeme cihazları ve servis ücreti.
+  - Krakov Kongre Bürosu: 2024'te 14,72 milyon ziyaretçi, 7,95 milyonu en az bir gece.
+    Schindler'in emaye fabrikası Krakov Müzesi şubesi, ul. Lipowa 4; MOCAK eski fabrika
+    arazisinde, mevcut binaların bir kısmı uyarlanarak (mocak.pl/history). ORZO, Lipowa 4a.
+  - Eurostat elektrik/gaz, 2026 ilk yarı: elektrik AB ort. 0,2832 €/kWh, en yüksek İrlanda 0,3871,
+    en düşük Macaristan 0,1139; gaz AB ort. 0,1103, en yüksek İsveç 0,2201, en düşük Macaristan 0,0330.
+  - Eurostat turizm mevsimselliği 2025: temmuz+ağustos AB gecelerinin %31'i (ağustos %16);
+    Hırvatistan %55, Bulgaristan %43, Yunanistan %42; Malta %22; ağustos/ocak AB 3,6, Hırvatistan 41,1.
+  - Yaron Levi, JFQA 61(5), 2026: geçmiş harcamayla karşılaştırma gösterilen kullanıcılar isteğe bağlı
+    harcamayı ~%15 azalttı (eğlence, restoran, giyim; market/fatura değişmedi), 8 ay sürdü,
+    kaldırılınca yavaşça yükseldi, 8 ay sonra eski seviyeye döndü.
 
 ## 8. Yeni yazı akışı
 
@@ -413,7 +459,12 @@ higgsfield generate wait <job-id>                          # → sonuç PNG adre
   yeniden üretme, düzenle: `--image <job-id>` + "Keep this image exactly identical in every
   detail. Only remove the logo from … Change nothing else." (tek denemede tuttu).
 - Sahneler tekrar etmesin: kafe masası, pencere pervazı, balkon, daire girişi, çalışma masası
-  kullanıldı (§2 tablosundaki yazı sırasıyla); yeni yazıda farklı bir yer seç.
+  kullanıldı (§2 tablosundaki yazı sırasıyla); yeni yazıda farklı bir yer seç. #26–35'te
+  kullanılanlar: bistro terası, kapanışta kafe tezgâhı, tepe manzaralı taş duvar, berber
+  dükkânı, şarap barı tezgâhı, tuğla fabrikalı sokak, kalorifer üstü pervaz, sezon dışı sahil,
+  gar bekleme salonu, vadiye bakan bank.
+- Arka plandaki tabela tuzağı: model kara tahta menü ve trafik levhası koyabiliyor (2026-12-12,
+  `cost-estimate`, `krakow`); yazı okunmasa da düzenleme istemiyle sildirildi.
 
 ---
 
