@@ -1,0 +1,437 @@
+---
+// The gift page: a code sent to somebody gives their Nomad Budget account a year of Pro.
+//
+// The link is nomadbudgetapp.com/gift/?code=NB7KQ2MX. This domain is tied to no app
+// (the app's links live on legal.rubeeks.co), so the link opens here, in the browser,
+// on every phone. The code is used on the web and never inside the app: App Store rule
+// 3.1.1 forbids an app's own unlock mechanisms, 3.1.3(b) lets the app honour what the
+// account got here. The why, and the server side: NomadBudget's
+// supabase/migrations/gift_codes.sql and supabase/functions/redeem-gift.
+//
+// "Open the app" opens nomadbudget://gift: the app then asks RevenueCat afresh, so Pro
+// shows at once (NomadBudget's src/lib/proRefresh.ts). The server's gift push does the
+// same for anyone who does not press it.
+//
+// No sign-in: the person types the email they use in the app, sees a masked form of it
+// ("a•••@gmail.com", Google) to recognise their account, and confirms.
+//
+// Looks like the app: the wash ground, a glass card, the lime button, the app's own
+// illustration style (public/art/gift.webp, made like the onboarding set). Words are
+// kept to the fewest that still work.
+//
+// One page for both languages, picked from ?l= or the browser. Not in the sitemap, not
+// for search.
+import '@fontsource-variable/inter';
+import { appStoreUrl, playStoreUrl } from '../i18n';
+
+const stores = {
+  en: { ios: appStoreUrl('en'), android: playStoreUrl('en') },
+  tr: { ios: appStoreUrl('tr'), android: playStoreUrl('tr') },
+};
+
+const api = {
+  prod: 'https://czgrnmolqcbgvoctqpwp.supabase.co/functions/v1/redeem-gift',
+  dev: 'https://usoszgqsvdwkuuwjnjsc.supabase.co/functions/v1/redeem-gift',
+};
+
+const text = {
+  en: {
+    title: 'A year of Pro, free',
+    sub: 'No card needed. Nothing renews.',
+    code: 'Gift code',
+    email: 'Your email in the app',
+    next: 'Continue',
+    redeem: 'Claim my gift',
+    change: 'Change',
+    doneTitle: 'You\'re Pro',
+    doneSub: 'Until {date}',
+    openApp: 'Open the app',
+    notShowing: 'Not showing? In the app: Go Pro › Restore purchases.',
+    stacked: 'Paying for Pro in the store? Cancel it there, or the charges go on.',
+    helpTitle: 'Can\'t find your email?',
+    helpApple: 'Hidden with Apple? Settings › your name › Sign-In & Security › Sign in with Apple › Nomad Budget.',
+    helpGuest: 'Using it as a guest? Create an account in the app first.',
+    providers: { google: 'Google', apple: 'Apple', email: 'Email' },
+    hidden: 'Hidden email',
+    language: 'Language',
+    errors: {
+      invalid_code: 'Invalid code.',
+      expired: 'This code has expired.',
+      used: 'This code has been used.',
+      locked: 'Too many tries. This code is locked.',
+      no_account: 'No account found with this email.',
+      already_gifted: 'This account already got a gift.',
+      already_pro: 'This account already has Pro for good.',
+      bad_email: 'That email address doesn\'t look right.',
+      slow_down: 'Wait a moment and try again.',
+      error: 'Something went wrong. Try again.',
+      network: 'No connection.',
+    },
+  },
+  tr: {
+    title: '1 yıl Pro, hediye',
+    sub: 'Kart gerekmez. Otomatik yenilenmez.',
+    code: 'Hediye kodu',
+    email: 'Uygulamadaki e-postan',
+    next: 'Devam',
+    redeem: 'Hediyemi al',
+    change: 'Değiştir',
+    doneTitle: 'Artık Pro\'sun',
+    doneSub: '{date} tarihine kadar',
+    openApp: 'Uygulamayı aç',
+    notShowing: 'Görünmüyorsa uygulamada: Pro\'ya geç › Satın alımları geri yükle.',
+    stacked: 'Mağazadan ücretli Pro aboneliğin varsa iptal et, yoksa ücret alınmaya devam eder.',
+    helpTitle: 'E-postanı bulamıyor musun?',
+    helpApple: 'Apple ile gizlediysen: Ayarlar › adın › Giriş Yapma ve Güvenlik › Apple ile Giriş Yap › Nomad Budget.',
+    helpGuest: 'Misafir olarak kullanıyorsan önce uygulamada hesap aç.',
+    providers: { google: 'Google', apple: 'Apple', email: 'E-posta' },
+    hidden: 'Gizli e-posta',
+    language: 'Dil',
+    errors: {
+      invalid_code: 'Kod geçersiz.',
+      expired: 'Kodun süresi dolmuş.',
+      used: 'Bu kod kullanılmış.',
+      locked: 'Çok fazla deneme yapıldı, kod kilitlendi.',
+      no_account: 'Bu e-postayla hesap bulunamadı.',
+      already_gifted: 'Bu hesap zaten bir hediye almış.',
+      already_pro: 'Bu hesapta zaten süresiz Pro var.',
+      bad_email: 'E-posta adresi hatalı görünüyor.',
+      slow_down: 'Biraz bekleyip tekrar dene.',
+      error: 'Bir sorun çıktı, tekrar dene.',
+      network: 'Bağlantı yok.',
+    },
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#DCE3ED" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141C2B" media="(prefers-color-scheme: dark)" />
+    <title>Nomad Budget Pro</title>
+    <!-- The link is sent in messages: its preview says what it is. One page, two
+         languages, and a crawler runs no script, so the card carries both. -->
+    <meta property="og:site_name" content="Nomad Budget" />
+    <meta property="og:title" content="Nomad Budget Pro" />
+    <meta property="og:description" content="A year of Pro, free · 1 yıl Pro, hediye" />
+    <meta property="og:image" content="https://nomadbudgetapp.com/og-en.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon-32.png" />
+    <link rel="preload" as="image" href="/art/gift.webp" />
+    <style>
+      /* The app's tokens (src/styles/global.css carries the same values). */
+      :root {
+        --wash: linear-gradient(160deg, #E1DDEC 0%, #DCE3ED 50%, #D1E8DE 100%);
+        --ink: #0E1726; --muted: #6B7684; --border: #E7ECF2; --field: #FFFFFF;
+        --glass: rgba(255, 255, 255, .58); --rim: rgba(255, 255, 255, .95);
+        --lime: #52D69B; --brand: #11371C; --bad: #D64545; --divider: rgba(12, 24, 36, .07);
+        --on-ink: #FFFFFF; --placeholder: #6B7684; --glow: none;
+        --shadow: 0 0 0 1px rgba(12, 24, 36, .05), 0 2px 5px -1px rgba(12, 24, 36, .06), 0 10px 24px -10px rgba(12, 24, 36, .10);
+      }
+      /* Dark takes the app's own dark palette (src/theme/tokens.ts darkColors): cards on
+         `surface`, fields on `surfaceMuted`, so each layer is lifted off the one under it.
+         The app's dark wash is faint on its own; two soft glows in the wash's own hues,
+         periwinkle and mint, give the page the colour the light theme has. */
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --wash: linear-gradient(160deg, #161E2E 0%, #141C2B 50%, #122320 100%);
+          --glow: radial-gradient(120% 60% at 15% 0%, rgba(139, 147, 255, .22), transparent 60%), radial-gradient(120% 60% at 90% 100%, rgba(82, 214, 155, .20), transparent 60%);
+          --ink: #E9EEF5; --muted: #939FAF; --placeholder: #738092; --border: #303D52; --field: #29354A;
+          --glass: rgba(29, 39, 54, .86); --rim: rgba(255, 255, 255, .08);
+          --bad: #FF6F63; --divider: rgba(255, 255, 255, .07); --on-ink: #0B1220;
+          --shadow: 0 0 0 1px rgba(0, 0, 0, .25), 0 12px 32px -12px rgba(0, 0, 0, .6);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { background: var(--glow), var(--wash); background-attachment: fixed; min-height: 100%; }
+      body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; color: var(--ink); font: 16px/1.45 'Inter Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+      /* A top bar as the app's screens have one: glass across the full width, the brand
+         on the left and the language on the right, both lined up with the card's edges.
+         The content is centred in the height left, with the bar's height added below it
+         so it sits in the middle of the whole screen. */
+      header { flex: none; position: sticky; top: 0; z-index: 1; padding-top: env(safe-area-inset-top); background: var(--glass); border-bottom: 1px solid var(--divider); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+      .bar { width: min(400px, 100%); height: 56px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; }
+      /* Both languages always in view, the current one filled: a choice reads at a glance
+         and a tap switches in place. */
+      .lang { display: flex; padding: 3px; gap: 2px; border-radius: 18px; background: var(--field); border: 1px solid var(--border); }
+      .lang button { height: 28px; min-width: 38px; padding: 0 10px; border: 0; border-radius: 14px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .04em; cursor: pointer; transition: background .2s, color .2s; }
+      .lang button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); cursor: default; }
+      .brand { display: inline-flex; align-items: center; gap: 8px; height: 40px; color: var(--ink); font-weight: 800; font-size: 17px; letter-spacing: -.02em; text-decoration: none; }
+      .brand img { width: 28px; height: 28px; }
+      main { flex: 1; width: min(400px, 100%); margin: 0 auto; padding: 24px 20px calc(56px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .art { width: 144px; height: 144px; margin-bottom: 16px; animation: float 4s ease-in-out infinite; }
+      @keyframes float { 50% { transform: translateY(-6px) rotate(-2deg); } }
+      @media (prefers-reduced-motion: reduce) { .art { animation: none; } }
+      h1 { margin: 0 0 4px; font-size: 28px; line-height: 1.2; font-weight: 750; letter-spacing: -.02em; }
+      .sub { margin: 0; color: var(--muted); }
+      .card { width: 100%; margin-top: 24px; padding: 16px; border-radius: 24px; background: var(--glass); border: 1px solid var(--rim); box-shadow: var(--shadow); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); display: grid; gap: 12px; text-align: left; }
+      input { width: 100%; height: 52px; padding: 0 16px; border-radius: 16px; border: 1px solid var(--border); background: var(--field); color: var(--ink); font: inherit; font-size: 17px; }
+      input::placeholder { color: var(--placeholder); }
+      /* Focus wears the app's field ring (src/theme/tokens.ts fieldRing): four colour
+         blocks with hard edges, corner to corner, in both themes. */
+      input:focus { outline: none; border-color: transparent; background: linear-gradient(var(--field), var(--field)) padding-box, linear-gradient(135deg, #52D69B 0 30%, #2E90FA 30% 56%, #EE46BC 56% 80%, #F79009 80% 100%) border-box; border-width: 1.5px; padding: 0 15.5px; }
+      #code { letter-spacing: .14em; text-transform: uppercase; font-weight: 650; text-align: center; }
+      #code::placeholder { letter-spacing: normal; text-transform: none; font-weight: 400; }
+      .btn { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; border: 0; border-radius: 16px; background: var(--lime); color: var(--brand); font: inherit; font-size: 17px; font-weight: 700; text-decoration: none; cursor: pointer; box-shadow: 0 8px 20px -8px rgba(54, 179, 126, .55); }
+      .btn:active { opacity: .8; }
+      .btn[disabled] { cursor: default; }
+      .btn[disabled] span { visibility: hidden; }
+      .btn[disabled]::after { content: ''; position: absolute; width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .link { background: none; border: 0; padding: 0; color: var(--muted); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+      .account { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: var(--field); border: 1px solid var(--border); }
+      .account div { flex: 1; min-width: 0; }
+      .account strong { display: block; font-size: 17px; overflow: hidden; text-overflow: ellipsis; }
+      .account span { font-size: 14px; color: var(--muted); }
+      .error { margin: 0; color: var(--bad); font-size: 15px; font-weight: 600; text-align: center; }
+      .stores { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .store { display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 14px; background: var(--field); border: 1px solid var(--border); color: var(--ink); font-size: 15px; font-weight: 650; text-decoration: none; }
+      /* The help link sits apart from the button, as a secondary action: 12 of the card's
+         gap plus 8 here, so a tap meant for one never lands on the other. */
+      details { margin-top: 8px; color: var(--muted); font-size: 14px; text-align: center; }
+      summary { cursor: pointer; list-style: none; font-weight: 600; }
+      summary::-webkit-details-marker { display: none; }
+      details p { margin: 8px 0 0; }
+      .note { margin: 0; color: var(--muted); font-size: 14px; text-align: center; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" id="brand" href="/">
+          <img src="/icons/coin-96.webp" width="28" height="28" alt="" />
+          <span>Nomad Budget</span>
+        </a>
+        <div class="lang" id="lang" role="group" aria-label="Language">
+          <button type="button" data-l="tr" lang="tr" aria-label="Türkçe">TR</button>
+          <button type="button" data-l="en" lang="en" aria-label="English">EN</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <img class="art" src="/art/gift.webp" alt="" width="144" height="144" />
+      <h1 id="title"></h1>
+      <p class="sub" id="sub"></p>
+
+      <form class="card" id="step-code" hidden>
+        <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required />
+        <p class="error" id="code-error" role="alert" hidden></p>
+        <button class="btn" id="code-next" type="submit"><span></span></button>
+      </form>
+
+      <form class="card" id="step-email" hidden>
+        <input id="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required />
+        <p class="error" id="email-error" role="alert" hidden></p>
+        <div class="stores" id="get-app" hidden>
+          <a class="store" id="store-ios" rel="noopener">App Store</a>
+          <a class="store" id="store-android" rel="noopener">Google Play</a>
+        </div>
+        <button class="btn" id="email-next" type="submit"><span></span></button>
+        <details>
+          <summary id="help-title"></summary>
+          <p id="help-apple"></p>
+          <p id="help-guest"></p>
+        </details>
+      </form>
+
+      <div class="card" id="step-confirm" hidden>
+        <div class="account">
+          <div>
+            <strong id="account-email"></strong>
+            <span id="account-via"></span>
+          </div>
+          <button class="link" id="change" type="button"></button>
+        </div>
+        <p class="error" id="confirm-error" role="alert" hidden></p>
+        <button class="btn" id="redeem" type="button"><span></span></button>
+      </div>
+
+      <div class="card" id="step-done" hidden>
+        <a class="btn" id="open-app" href="nomadbudget://gift"><span></span></a>
+        <p class="note" id="not-showing"></p>
+        <p class="note" id="stacked" hidden></p>
+      </div>
+    </main>
+
+    <script is:inline define:vars={{ text, stores, api }}>
+      const params = new URLSearchParams(location.search);
+      const asked = params.get('l');
+      let lang = asked === 'tr' || asked === 'en' ? asked
+        : (navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+      let t = text[lang];
+      const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || params.get('env') === 'dev' ? api.dev : api.prod;
+
+      const $ = (id) => document.getElementById(id);
+      const set = (id, value) => { $(id).textContent = value; };
+      const label = (id, value) => { $(id).querySelector('span').textContent = value; };
+
+      // What the page has learnt so far, kept so a language switch can redraw it in place.
+      let account = null;
+      let until = null;
+      let shownError = null;
+
+      function render() {
+        t = text[lang];
+        document.documentElement.lang = lang;
+        $('brand').href = lang === 'tr' ? '/tr/' : '/';
+        for (const b of $('lang').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.l === lang));
+        const date = until && new Date(until).toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+        set('title', until ? t.doneTitle : t.title);
+        set('sub', until ? t.doneSub.replace('{date}', date) : t.sub);
+        $('code').placeholder = t.code;
+        $('code').setAttribute('aria-label', t.code);
+        $('email').placeholder = t.email;
+        $('email').setAttribute('aria-label', t.email);
+        label('code-next', t.next);
+        label('email-next', t.next);
+        label('redeem', t.redeem);
+        label('open-app', t.openApp);
+        set('change', t.change);
+        set('help-title', t.helpTitle);
+        set('help-apple', t.helpApple);
+        set('help-guest', t.helpGuest);
+        set('not-showing', t.notShowing);
+        set('stacked', t.stacked);
+        $('lang').setAttribute('aria-label', t.language);
+        $('store-ios').href = stores[lang].ios;
+        $('store-android').href = stores[lang].android;
+        if (account) {
+          set('account-email', account.hidden_email ? t.hidden : account.email || email);
+          set('account-via', (account.providers || []).map((p) => t.providers[p] || p).join(', '));
+        }
+        if (shownError) $(shownError.where).textContent = t.errors[shownError.status] || t.errors.error;
+      }
+
+      $('lang').addEventListener('click', (e) => {
+        const next = e.target.closest('button')?.dataset.l;
+        if (!next || next === lang) return;
+        lang = next;
+        const url = new URL(location.href);
+        url.searchParams.set('l', lang);
+        history.replaceState(null, '', url.pathname + url.search);
+        render();
+      });
+
+      const steps = ['step-code', 'step-email', 'step-confirm', 'step-done'];
+      const show = (step) => {
+        for (const s of steps) $(s).hidden = s !== step;
+        const first = $(step).querySelector('input');
+        if (first) first.focus();
+      };
+      const clear = () => {
+        shownError = null;
+        for (const id of ['code-error', 'email-error', 'confirm-error']) $(id).hidden = true;
+        $('get-app').hidden = true;
+      };
+      const fail = (where, status) => {
+        const el = $(where);
+        shownError = { where, status };
+        el.textContent = t.errors[status] || t.errors.error;
+        el.hidden = false;
+        // An account that does not exist yet is a download away.
+        $('get-app').hidden = status !== 'no_account';
+      };
+
+      // `nb7k-q2mx` and `NB7K Q2MX` are the same code.
+      const clean = (value) => (value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const pretty = (value) => value.length === 8 ? `${value.slice(0, 4)}-${value.slice(4)}` : value;
+      let code = clean(params.get('code'));
+      let email = '';
+      render();
+
+      async function call(body, button) {
+        if (button) button.disabled = true;
+        try {
+          const res = await fetch(API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+          });
+          const data = await res.json().catch(() => ({ status: 'error' }));
+          return data && data.status ? data : { status: 'error' };
+        } catch {
+          return { status: 'network' };
+        } finally {
+          if (button) button.disabled = false;
+        }
+      }
+
+      async function checkCode(button) {
+        clear();
+        const answer = await call({ action: 'check', code }, button);
+        if (answer.status === 'code_ok') {
+          // The code is good: it leaves the address bar, so a screenshot of the page
+          // does not hand it on.
+          const url = new URL(location.href);
+          url.searchParams.delete('code');
+          history.replaceState(null, '', url.pathname + url.search);
+          show('step-email');
+        } else {
+          $('code').value = pretty(code);
+          show('step-code');
+          fail('code-error', answer.status);
+        }
+      }
+
+      $('step-code').addEventListener('submit', (e) => {
+        e.preventDefault();
+        code = clean($('code').value);
+        checkCode($('code-next'));
+      });
+
+      $('step-email').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clear();
+        email = $('email').value.trim();
+        const answer = await call({ action: 'check', code, email }, $('email-next'));
+        if (answer.status === 'ok') {
+          account = answer.account || {};
+          render();
+          show('step-confirm');
+        } else if (['invalid_code', 'expired', 'used', 'locked'].includes(answer.status)) {
+          show('step-code');
+          fail('code-error', answer.status);
+        } else {
+          fail('email-error', answer.status);
+        }
+      });
+
+      $('change').addEventListener('click', () => {
+        clear();
+        show('step-email');
+      });
+
+      $('redeem').addEventListener('click', async () => {
+        clear();
+        const answer = await call({ action: 'redeem', code, email }, $('redeem'));
+        if (answer.status === 'granted') {
+          until = answer.until;
+          $('stacked').hidden = !answer.stacked;
+          // The app's own link only opens the app on a phone; on a computer it does nothing.
+          $('open-app').hidden = !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+          render();
+          show('step-done');
+        } else {
+          fail('confirm-error', answer.status);
+        }
+      });
+
+      if (code) {
+        // Checked before anything is shown: a good code goes straight to the email.
+        $('code').value = pretty(code);
+        $('step-code').hidden = false;
+        checkCode($('code-next'));
+      } else {
+        show('step-code');
+      }
+    </script>
+  </body>
+</html>
